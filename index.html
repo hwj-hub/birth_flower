@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#db2777">
+<title>탄생화 찾기 · 탄생석 월별 — 생일 꽃과 꽃말, 음력 생일도, 생일 카드 (무료)</title>
+<meta name="description" content="생일을 고르면 그날의 탄생화와 꽃말, 그달의 탄생석과 뜻을 바로 보여 줍니다. 366일 탄생화를 월별로 한눈에 보고, 음력 생일은 태어난 해의 양력 날짜로 바꿔 찾아요. 가족·친구 생일을 모아 각자의 꽃을 보고, 탄생화 생일 카드 그림을 만들어 저장하거나 링크로 보낼 수 있습니다. 회원가입 없이 무료, 휴대폰에서도 됩니다.">
+<meta property="og:title" content="탄생화·탄생석 찾기 — 생일 꽃과 꽃말, 생일 카드">
+<meta property="og:description" content="생일만 넣으면 그날의 탄생화·꽃말과 그달의 탄생석. 366일 월별 목록, 음력 생일 변환, 탄생화 생일 카드 그림.">
+<meta property="og:type" content="website">
+<!-- 링크 미리보기 그림: 스크래퍼는 절대 주소만 읽으므로 배포 주소로 적는다. 그림은 make_thumbnail.py 가 만든 og-image.png(1200×630) -->
+<meta property="og:image" content="https://hwj-hub.github.io/birth_flower/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="탄생화·탄생석 찾기 — 생일 날짜의 꽃 그림과 꽃말, 탄생석">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8C%B7%3C/text%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  color-scheme:light dark;
+  --bg:#f5f6fa; --card:#fff; --card2:#f8f9fc; --fg:#1d2130; --muted:#5b6275; --line:#e3e6ef;
+  --accent:#db2777; --accent2:#9333ea; --afg:#fff;
+  --ag0:#0284c7; --ag1:#0891b2; --ag2:#059669; --ag3:#65a30d; --ag4:#d97706; --ag5:#ea580c; --ag6:#7c3aed;
+  --lv0:#16a34a; --lv1:#ca8a04; --lv2:#ea580c; --lv3:#dc2626;
+  --ok:#0f766e; --okbg:#e6f3f1; --warn:#b45309; --warnbg:#fef4e6; --danger:#c81e1e; --dangerbg:#fdecec;
+  --info:#475569; --infobg:#eef1f6;
+  --shadow:0 1px 2px rgba(36,24,16,.05),0 8px 24px -14px rgba(36,24,16,.32);
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){
+ :root{
+  --bg:#10121a; --card:#1a1d28; --card2:#151822; --fg:#eef0f7; --muted:#b2b8c9; --line:#2f3445;
+  --accent:#f9a8d4; --accent2:#d8b4fe; --afg:#2a0f1f;
+  --ag0:#38bdf8; --ag1:#22d3ee; --ag2:#34d399; --ag3:#a3e635; --ag4:#fbbf24; --ag5:#fb923c; --ag6:#a78bfa;
+  --lv0:#4ade80; --lv1:#facc15; --lv2:#fb923c; --lv3:#f87171;
+  --ok:#34d399; --okbg:#0f2a22; --warn:#fbbf24; --warnbg:#2a2110; --danger:#f87171; --dangerbg:#2c1414;
+  --info:#c3ccd8; --infobg:#1f242e;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -16px rgba(0,0,0,.8);
+ }
+}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",Roboto,sans-serif;
+  -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px calc(70px + env(safe-area-inset-bottom))}
+.hide{display:none !important}
+.nw{white-space:nowrap}
+
+/* ══ 광고 슬롯 ══ 자리만 비워 두고 화면 폭에 맞는 크기를 AD 가 채운다.
+   크기를 미리 잡아 두어 광고가 늦게 떠도 화면이 밀리지 않는다(애드핏: 광고 공간은 고정되어야 함) */
+.ad-slot{display:flex;align-items:center;justify-content:center;margin:10px auto;max-width:100%}
+.ad-top{width:320px;height:50px;max-width:100%}
+.ad-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);
+  border-radius:8px;background:var(--card2);color:var(--muted);font-size:11px;letter-spacing:.08em;font-weight:600}
+/* ── 인앱 브라우저 안내 띠 ── 앱 안 WebView 는 파일을 내려받지 못한다 */
+.iabar{display:none;align-items:center;gap:10px;margin:10px 0 0;padding:11px 12px;border-radius:12px;
+  background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 34%,transparent);line-height:1.5}
+body.inapp .iabar{display:flex}
+.iabar .ia-t{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;color:var(--fg)}
+.iabar .ia-t small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.iabar .ia-go{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:800;color:#fff;border:0;border-radius:999px;
+  padding:9px 14px;min-height:38px;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+@media (prefers-color-scheme:dark){.iabar .ia-go{color:var(--afg)}}
+/* 닫기는 휴대폰에서 누르기 쉽게 36px(터치 대상 최소) */
+.iabar .ia-x{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;
+  color:var(--muted);font:inherit;font-size:12px;line-height:1;cursor:pointer}
+/* ── 앱 안에서 열었을 때 막는 창 ── 토스트(z-index 99)보다는 아래에 둔다 */
+.iamodal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px;
+  background:rgba(8,14,20,.72);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+body.ia-lock{overflow:hidden}
+body.ia-lock .iamodal{display:flex}
+body.ia-lock .wrap{pointer-events:none}
+.iasheet{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  width:100%;max-width:420px;max-height:92vh;overflow:auto;padding:22px 18px 16px;text-align:center}
+.iasheet .iaic{font-size:34px;line-height:1;margin-bottom:10px}
+.iasheet h2{font-size:17.5px;font-weight:800;letter-spacing:-.02em;margin:0 0 10px;line-height:1.45}
+.iap{font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.7;margin:0 0 14px}
+.iap b{color:var(--fg);font-weight:800}
+.iasteps{text-align:left;margin:0 0 16px;padding:12px 14px 12px 32px;border-radius:12px;background:var(--card2);
+  font-size:13px;font-weight:600;color:var(--muted);line-height:1.7}
+.iasteps li+li{margin-top:5px}
+.iasteps b{color:var(--fg);font-weight:800}
+.iabtn{display:block;width:100%;font:inherit;font-size:15px;font-weight:800;color:#fff;border:0;border-radius:12px;
+  padding:14px;min-height:52px;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.iabtn{color:var(--afg)}}
+.iafine{margin:12px 0 0;font-size:12px;font-weight:600;color:var(--muted);line-height:1.6}
+.iafine button{font:inherit;font-size:12px;font-weight:700;color:var(--muted);background:none;border:0;padding:6px 8px;
+  text-decoration:underline;cursor:pointer;min-height:36px}
+.dwarn{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--warnbg);font-size:12.5px;font-weight:700;line-height:1.6}
+/* 문장 속 단추라 줄 높이는 그대로 두고(음수 여백) 누르는 면만 넓힌다 */
+.dwarn button{font:inherit;font-size:12.5px;font-weight:800;color:var(--accent);background:none;border:0;padding:9px 2px;margin:-9px 0;
+  text-decoration:underline;cursor:pointer}
+.ad-lab{display:block;text-align:center;font-size:9.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);opacity:.7;margin:12px 0 -4px}
+body.no-ad .ad-slot,.ad-none{display:none !important}
+/* PC 옆 칸 맨 위 320×50 (좁은 화면에서는 숨긴다) */
+@media (max-width:979px){#ad-side{display:none}}
+@media (min-width:980px){#ad-side{margin:14px auto 0}}
+
+/* ── 하단 오버형 ── 콘텐츠를 가리지 않도록 본문 아래 여백을 같이 늘린다(애드핏: 콘텐츠를 덮는 배치 금지).
+   문항에 답하는 중·결과 카드를 보는 중에는 띄우지 않는다 — 핵심 행동 중 광고 노출 금지 조항 */
+#anchor{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;justify-content:center;
+  background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 22px -14px rgba(0,0,0,.55);
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom));transform:translateY(120%);
+  /* 내려가 있어도 「광고」 라벨(top:-11px)과 닫기(top:-38px)는 바 위쪽에 붙어 있어 화면에 걸쳐 보인다 → 통째로 감춘다.
+     미끄러져 내려간 뒤(.22s) 감추고, 올라올 때는 바로 보이게 한다.
+     ins 는 바가 올라온 뒤에 preload 로 만들므로 애드핏 보임 검사와는 무관하다 */
+  visibility:hidden;pointer-events:none;transition:transform .22s,visibility 0s linear .22s}
+#anchor.on{transform:none;visibility:visible;pointer-events:auto;transition:transform .22s,visibility 0s}
+#anchor .ad-slot{margin:0}
+#anchor .amk{position:absolute;left:10px;top:-11px;font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--muted);
+  background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 5px;line-height:15px}
+/* 닫기는 광고 영역 밖에 둔다 — 광고 안에 닫기 버튼을 넣는 것은 금지(오클릭 방지) */
+#anchor .axl{position:absolute;right:6px;top:-38px;width:36px;height:36px;border-radius:50%;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;line-height:1;box-shadow:var(--shadow)}
+#anchor .axl::before{content:'';position:absolute;inset:-6px}
+body.anch .wrap{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
+body.anch #toast{bottom:calc(118px + env(safe-area-inset-bottom))}
+@media (min-width:980px){#anchor{display:none}}
+
+/* ── 저장 완료 카드 ── 화면을 덮지 않고 본문 흐름 안에 펼친다(애드핏: 콘텐츠를 덮거나 가리는 영역에 광고 배치 금지) */
+#doneCard{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+#doneCard .ad-lab{margin-top:16px}
+.dmsg{margin:0 0 10px;font-size:14px;font-weight:700;line-height:1.6}
+.dsteps{margin:0;padding:0 0 0 20px;font-size:13px;font-weight:600;line-height:1.75;color:var(--muted)}
+.dsteps b{color:var(--fg);font-weight:800}
+
+
+/* ══════════ 머리 ══════════ */
+header{text-align:center;padding:16px 0 2px}
+.logo{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:23px;font-weight:800;letter-spacing:-.02em}
+.logo .ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--shadow)}
+.tag{margin:6px 0 0;font-size:13.5px;font-weight:600;color:var(--muted)}
+.tag b{color:var(--fg)}
+
+/* ══════════ 틀 ══════════ */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:6px}
+@media (min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+  .side{position:sticky;top:12px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 16px;margin:0 0 14px}
+@media (min-width:600px){.card{padding:22px 22px}}
+.card h2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.card h3{font-size:15px;font-weight:800;margin:18px 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+
+/* ══════════ 단추 ══════════ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:14.5px;font-weight:800;
+  min-height:46px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--fg);cursor:pointer}
+.btn:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.btn.pri{border:0;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.btn.pri{color:var(--afg)}}
+.btn.big1{width:100%;min-height:54px;font-size:16.5px}
+.btn:focus-visible,.opt:focus-visible,.mini:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}
+.mini{font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;
+  padding:6px 12px;min-height:36px;cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.actions .btn{flex:1 1 150px}
+
+/* ══════════ 시작 카드 ══════════ */
+.tips{margin:6px 0 0;padding:0;list-style:none;counter-reset:t}
+.tips li{position:relative;padding:10px 0 10px 34px;border-bottom:1px dashed var(--line);font-size:14px;font-weight:600;line-height:1.65}
+.tips li:last-child{border-bottom:0}
+.tips li::before{counter-increment:t;content:counter(t);position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+@media (prefers-color-scheme:dark){.tips li::before{color:var(--afg)}}
+.tips a{color:var(--accent);font-weight:800}
+.help{margin:16px 0 0;padding:13px 14px;border-radius:14px;background:var(--dangerbg);border:1px solid color-mix(in srgb,var(--danger) 30%,transparent);
+  font-size:13.5px;font-weight:600;line-height:1.7}
+.help.soft{background:var(--warnbg);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.help b{font-weight:900}
+.help ul{margin:6px 0 0;padding:0 0 0 18px}
+.help a{color:inherit;font-weight:900}
+.cmp{margin:14px 0 0;padding:11px 13px;border-radius:12px;background:var(--infobg);font-size:13.5px;font-weight:700;line-height:1.6}
+.cmp .up{color:var(--danger)} .cmp .dn{color:var(--ok)}
+.disc{margin:14px 0 0;font-size:12px;font-weight:600;color:var(--muted);line-height:1.65}
+
+.hist{margin:0;padding:0;list-style:none}
+.hist li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px;font-weight:700}
+.hist li:last-child{border-bottom:0}
+.hist .hd{flex:0 0 auto;width:76px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hist .hb{flex:1 1 auto;height:9px;border-radius:99px;background:var(--line);overflow:hidden}
+.hist .hb i{display:block;height:100%;border-radius:99px}
+.hist .hs{flex:0 0 auto;width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.how dl{margin:0;font-size:13px;line-height:1.6}
+.how dt{font-weight:800;margin-top:8px}
+.how dt:first-child{margin-top:0}
+.how dd{margin:2px 0 0;color:var(--muted);font-weight:600}
+.lvls{margin:10px 0 0;padding:0;list-style:none;font-size:12.5px;font-weight:700}
+.lvls li{display:flex;align-items:center;gap:8px;padding:4px 0}
+.lvls i{width:12px;height:12px;border-radius:4px;flex:0 0 auto}
+
+/* ══════════ 안내 글 ══════════ */
+#info .card p,#info .card li{font-size:14.5px;line-height:1.8}
+#info .card p{margin:0 0 10px}
+#info ul,#info ol{padding-left:20px;margin:0 0 10px}
+.tbl{overflow-x:auto;margin:0 0 12px}
+.tbl table{border-collapse:collapse;width:100%;min-width:520px;font-size:13.5px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.6}
+.tbl th{background:var(--card2);font-weight:800;white-space:nowrap}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-size:15px;font-weight:800;padding:10px 0;min-height:44px;line-height:1.5}
+.faq details p{margin:0 0 10px;font-size:14px;line-height:1.8;color:var(--muted);font-weight:600}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card2);color:var(--fg);font-size:13.5px;font-weight:700;text-decoration:none}
+.rel a:hover{border-color:var(--accent)}
+footer{text-align:center;font-size:12px;font-weight:600;color:var(--muted);padding:6px 0 18px;line-height:1.7}
+
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:99;max-width:min(92vw,460px);
+  padding:11px 16px;border-radius:12px;background:#1f1b17;color:#fff;font-size:13.5px;font-weight:700;line-height:1.5;
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.bar .tr i,.qbar i,.mdot{transition:none}}
+@media print{.ad-slot,#anchor,.iabar,header .tag,.actions,.side,#info,footer{display:none !important}}
+
+
+/* ══════════ 탄생화·탄생석 ══════════ */
+.row{display:block;margin:14px 0 0}
+.rl{display:block;font-size:13.5px;font-weight:800;margin:0 0 7px}
+.rl small{font-weight:600;color:var(--muted);font-size:11.5px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.seg.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.seg button,.tabs button{font:inherit;font-size:13.5px;font-weight:700;min-height:44px;padding:7px 8px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card2);color:var(--fg);cursor:pointer;line-height:1.25;
+  display:flex;flex-direction:column;align-items:center;justify-content:center}
+.seg button small{font-size:10.5px;font-weight:700;color:var(--muted);margin-top:1px}
+.seg button[aria-pressed="true"],.tabs button[aria-pressed="true"]{border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.seg button[aria-pressed="true"] small{color:inherit}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.tabs button{padding:6px 2px;font-size:13px;white-space:nowrap}
+
+.jump{display:flex;gap:6px;overflow-x:auto;margin:10px 0 4px;padding:2px 0 6px;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--fg);text-decoration:none;font-size:13.5px;font-weight:800;box-shadow:var(--shadow)}
+@media (min-width:980px){.jump{justify-content:center}}
+
+
+/* ── 생일 고르기 ── */
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.sel{display:block}
+.sel span,.fld span,.yr span{display:block;font-size:12.5px;font-weight:800;margin:0 0 5px}
+.fld span small{font-weight:600;color:var(--muted)}
+.sel select,.fld input,.yr input,#cMsg{width:100%;font:inherit;font-size:16px;font-weight:700;min-height:48px;padding:10px 12px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card2);color:var(--fg)}
+#cMsg{margin-top:8px;resize:vertical;min-height:64px;font-size:15px;font-weight:600;line-height:1.5}
+.sel select:focus,.fld input:focus,.yr input:focus,#cMsg:focus{outline:2px solid var(--accent);outline-offset:1px}
+.lunar{display:flex;align-items:flex-end;gap:10px;margin:10px 0 0}
+.lunar .yr{flex:1 1 auto}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-size:14px;font-weight:700;cursor:pointer;padding:0 4px}
+.chk input{width:20px;height:20px;accent-color:var(--accent)}
+.lnote{margin:8px 0 0;font-size:13px;font-weight:600;line-height:1.6;min-height:0}
+.lnote:empty{display:none}
+.lnote.ok{padding:9px 12px;border-radius:10px;background:var(--okbg)}
+.lnote.warn{padding:9px 12px;border-radius:10px;background:var(--warnbg)}
+/* ── 결과 ── */
+.res{margin:14px 0 0;padding:14px 12px 4px;border-radius:18px;text-align:center;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 9%,var(--card)),var(--card))}
+.rhead{display:flex;align-items:center;gap:8px}
+.rhead .nav{flex:0 0 auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);
+  font:inherit;font-size:24px;font-weight:700;line-height:1;cursor:pointer}
+.rdate{flex:1 1 auto;margin:0;font-size:15px;font-weight:800;color:var(--muted)}
+.rart{display:flex;justify-content:center;margin:4px 0 0}
+.rart svg{width:min(210px,56vw);height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.12))}
+.rname{margin:4px 0 2px;font-size:28px;font-weight:900;letter-spacing:-.03em}
+.rmean{margin:0;font-size:17px;font-weight:700}
+.rmean .q{display:inline-block;font-size:11.5px;font-weight:800;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;margin-right:7px;vertical-align:2px}
+.rleap{margin:8px auto 0;max-width:420px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.gem{display:flex;align-items:center;gap:12px;text-align:left;margin:16px 0 0;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.gart{flex:0 0 auto;display:flex}
+.gtx{min-width:0;display:flex;flex-direction:column;gap:1px}
+.gtx small{font-size:12px;font-weight:800;color:var(--muted)}
+.gtx b{font-size:18px;font-weight:900}
+.gtx b small{font-size:12px;color:var(--muted);font-weight:700}
+.gtx span{font-size:14px;font-weight:700}
+.gtx em{font-style:normal;font-size:12px;font-weight:600;color:var(--muted)}
+.gtx em:empty{display:none}
+.near-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 0}
+.near{display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;min-height:44px;padding:6px 2px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card2);color:var(--fg);cursor:pointer;font-size:12px;font-weight:700;line-height:1.3}
+.near span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.near small{display:block;font-size:10.5px;color:var(--muted)}
+.res .actions{margin-bottom:10px}
+/* ── 카드 ── */
+.row.two{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:600px){.row.two{grid-template-columns:3fr 2fr}}
+.cprev{margin:14px 0 0;display:flex;justify-content:center;background:var(--card2);border-radius:14px;padding:12px}
+.cprev canvas{width:min(100%,360px);height:auto;border-radius:10px;box-shadow:var(--shadow)}
+/* ── 월별 ── */
+.mtabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.mtabs button{font:inherit;font-size:13.5px;font-weight:800;min-height:42px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--fg);cursor:pointer}
+.mtabs button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.mstone{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:8px 12px;border-radius:12px;background:var(--card2)}
+.mstone span{display:flex;flex-direction:column;min-width:0}
+.mstone b{font-size:14px;font-weight:800}.mstone small{font-size:12px;font-weight:600;color:var(--muted)}
+.mlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 0}
+@media (min-width:600px){.mlist{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mi{display:flex;align-items:center;gap:6px;text-align:left;font:inherit;padding:5px 8px 5px 4px;min-height:56px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);color:var(--fg);cursor:pointer}
+.mi svg{flex:0 0 auto}
+.mi[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.mt{min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.mt small{font-size:11px;font-weight:800;color:var(--muted)}
+.mt b{font-size:13.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ── 가족·친구 ── */
+.padd{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.padd .pn{grid-column:1/-1}
+.padd .btn{grid-column:1/-1}
+@media (min-width:600px){.padd{grid-template-columns:2fr 1fr 1fr auto}.padd .pn,.padd .btn{grid-column:auto}}
+.plist{margin:12px 0 0;display:flex;flex-direction:column;gap:6px}
+.pempty{margin:4px 0 0}
+.pp{display:flex;align-items:stretch;gap:6px}
+.pgo{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;font:inherit;padding:6px 10px 6px 6px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card2);color:var(--fg);cursor:pointer}
+.pgo span{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.pgo b{font-size:14.5px;font-weight:800}
+.pgo small{font-size:12px;font-weight:700;color:var(--muted)}
+.pgo em{font-style:normal;font-size:12px;font-weight:600;color:var(--accent)}
+.pgo .dd{flex:0 0 auto;font-style:normal;font-size:12px;font-weight:900;color:var(--accent)}
+.px{flex:0 0 auto;width:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;cursor:pointer}
+.psame{margin:10px 0 0;font-size:13px;font-weight:700}
+.psame:empty{display:none}
+/* ── 옆 칸 ── */
+.today{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;padding:10px;border-radius:14px;border:1px solid var(--line);
+  background:var(--card2);color:var(--fg);cursor:pointer}
+.today .tt{display:flex;flex-direction:column;min-width:0}
+.today small{font-size:12px;font-weight:800;color:var(--muted)}
+.today b{font-size:18px;font-weight:900}
+.today em{font-style:normal;font-size:13px;font-weight:700;color:var(--accent)}
+.stones{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.stones button{display:flex;align-items:center;gap:6px;width:100%;text-align:left;font:inherit;min-height:44px;padding:4px 6px;border-radius:10px;border:0;background:none;color:var(--fg);cursor:pointer}
+.stones button:hover{background:var(--card2)}
+.stones span{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.stones b{font-size:12.5px;font-weight:800;white-space:nowrap}
+.stones small{font-size:11px;font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:979px){.stones{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:420px){.stones{grid-template-columns:1fr 1fr}.seg.s5 button{font-size:12.5px;padding:6px 2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- 인앱 브라우저 안내 띠 — 앱 안에서는 카드 그림 저장이 막힐 수 있다(찾아보기는 앱 안에서도 된다) -->
+<div class="iabar" id="iabar" role="note">
+  <div class="ia-t"><span id="iaMsg">앱 안에서는 카드 그림 저장이 안 될 수 있어요.</span><small id="iaSub">탄생화 찾기는 그대로 돼요.</small></div>
+  <button class="ia-go" id="iaGo" type="button">다른 브라우저로 열기</button>
+  <button class="ia-x" id="iaX" type="button" aria-label="안내 닫기">✕</button>
+</div>
+<!-- 광고 자리 ① 맨 위 · 320×50 (모바일·PC 같은 크기) -->
+<div class="ad-slot ad-top" id="ad-top"></div>
+
+<header>
+  <h1 class="logo"><span class="ico" aria-hidden="true">🌷</span>탄생화·탄생석 찾기</h1>
+  <p class="tag"><b>생일만 넣으면 그날의 꽃과 꽃말, 그달의 보석</b> · 음력 생일도 · 생일 카드 그림</p>
+</header>
+
+<nav class="jump" aria-label="바로 가기">
+  <a href="#findCard">🌸 생일로 찾기</a><a href="#cardCard">💌 생일 카드</a><a href="#monthCard">📅 월별 탄생화</a><a href="#peopleCard">👪 가족·친구</a><a href="#guide">💎 탄생석 표</a>
+</nav>
+
+<div class="grid">
+<main id="main">
+  <!-- ══════════ 생일로 찾기 ══════════ -->
+  <section class="card" id="findCard">
+    <h2><span>🌸 생일로 찾기</span></h2>
+    <div class="seg s2" id="calSeg" role="group" aria-label="양력·음력">
+      <button type="button" data-v="solar">양력 생일</button><button type="button" data-v="lunar">음력 생일<small>양력으로 바꿔 찾기</small></button>
+    </div>
+    <div class="pick">
+      <label class="sel"><span>월</span><select id="fM" aria-label="월"></select></label>
+      <label class="sel"><span>일</span><select id="fD" aria-label="일"></select></label>
+    </div>
+    <div class="lunar hide" id="lunarOpt">
+      <label class="yr"><span>태어난 해</span><input id="fY" type="number" inputmode="numeric" min="1900" max="2049" placeholder="예: 1990"></label>
+      <label class="chk"><input type="checkbox" id="fLeap"><span>윤달</span></label>
+    </div>
+    <p class="lnote" id="lunarNote" aria-live="polite"></p>
+
+    <div class="res" id="res" aria-live="polite">
+      <div class="rhead">
+        <button class="nav" id="rPrev" type="button" aria-label="하루 전">‹</button>
+        <p class="rdate" id="rDate"></p>
+        <button class="nav" id="rNext" type="button" aria-label="하루 뒤">›</button>
+      </div>
+      <div class="rart" id="rArt"></div>
+      <h3 class="rname" id="rName"></h3>
+      <p class="rmean"><span class="q">꽃말</span><b id="rMean"></b></p>
+      <p class="rleap hide" id="rLeap">2월 29일은 4년에 한 번 오는 날이라, 평년에는 2월 28일이나 3월 1일 꽃을 함께 보기도 해요.</p>
+      <div class="gem">
+        <div class="gart" id="gArt"></div>
+        <div class="gtx"><small id="gHead"></small><b id="gName"></b><span id="gMean"></span><em id="gAlt"></em></div>
+      </div>
+      <div class="near-row" id="rNear" aria-label="앞뒤 날짜"></div>
+      <div class="actions">
+        <button class="btn pri" id="rCard" type="button">💌 이 꽃으로 생일 카드</button>
+        <button class="btn" id="rLink" type="button">링크 복사</button>
+        <button class="btn" id="rToday" type="button">오늘의 탄생화</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 생일 카드 ══════════ -->
+  <section class="card" id="cardCard">
+    <h2><span>💌 탄생화 생일 카드</span></h2>
+    <label class="fld"><span>받는 사람 <small>(비워 두면 이름 없이)</small></span><input id="cTo" type="text" maxlength="12" placeholder="예: 홍길동" autocomplete="off"></label>
+    <div class="row"><span class="rl">문구</span>
+      <div class="seg s5" id="msgSeg" role="group" aria-label="문구 고르기">
+        <button type="button" data-v="0">생일</button><button type="button" data-v="1">꽃말</button><button type="button" data-v="2">고마움</button><button type="button" data-v="3">새해</button><button type="button" data-v="4">직접</button>
+      </div>
+      <textarea id="cMsg" rows="2" maxlength="80" aria-label="카드 문구"></textarea>
+    </div>
+    <div class="row two">
+      <div><span class="rl">꾸밈</span>
+        <div class="seg s3" id="themeSeg" role="group" aria-label="카드 꾸밈">
+          <button type="button" data-v="garden">꽃밭</button><button type="button" data-v="night">밤하늘</button><button type="button" data-v="paper">편지지</button>
+        </div></div>
+      <div><span class="rl">모양</span>
+        <div class="seg s2" id="ratioSeg" role="group" aria-label="카드 모양">
+          <button type="button" data-v="p">세로 4:5</button><button type="button" data-v="s">정사각</button>
+        </div></div>
+    </div>
+    <div class="cprev"><canvas id="cCanvas" width="1080" height="1350" aria-label="카드 미리보기"></canvas></div>
+    <div class="actions">
+      <button class="btn pri big1" id="cSave" type="button">카드 그림 저장</button>
+      <button class="btn" id="cShare" type="button">카드 링크 복사</button>
+    </div>
+    <p class="muted small" style="margin:10px 0 0">「카드 링크」를 받은 사람이 열면 같은 날짜·이름·문구로 카드가 보여요. 이름과 문구는 링크 주소 안에만 들어 있고 어디에도 저장되지 않아요.</p>
+  </section>
+
+  <!-- ══════════ 월별 탄생화 ══════════ -->
+  <section class="card" id="monthCard">
+    <h2><span>📅 월별 탄생화 한눈에</span></h2>
+    <div class="mtabs" id="mTabs" role="group" aria-label="달 고르기"></div>
+    <div class="mstone" id="mStone"></div>
+    <div class="mlist" id="mList"></div>
+    <p class="muted small" style="margin:10px 0 0">날짜를 누르면 위의 「생일로 찾기」에 크게 보여요.</p>
+  </section>
+
+  <!-- ══════════ 가족·친구 ══════════ -->
+  <section class="card" id="peopleCard">
+    <h2><span>👪 가족·친구 탄생화 모아 보기</span></h2>
+    <div class="padd">
+      <label class="fld pn"><span>이름</span><input id="pName" type="text" maxlength="12" placeholder="예: 홍길동" autocomplete="off"></label>
+      <label class="sel"><span>월</span><select id="pM" aria-label="월"></select></label>
+      <label class="sel"><span>일</span><select id="pD" aria-label="일"></select></label>
+      <button class="btn pri" id="pAdd" type="button">추가</button>
+    </div>
+    <div class="plist" id="pList"></div>
+    <p class="psame" id="pSame"></p>
+    <p class="muted small" style="margin:10px 0 0">모은 목록은 이 기기의 브라우저에만 저장되고 어디에도 보내지 않아요. 양력 생일로 넣어 주세요(음력이면 위에서 먼저 바꿔 보세요).</p>
+  </section>
+
+  <!-- 광고 자리 ③ 완료 카드 · 300×250 — 저장한 뒤에만 본문에 펼친다(화면을 덮지 않는다) -->
+  <section class="card hide" id="doneCard" aria-live="polite">
+    <h2><span>✅ 저장 완료</span><button class="mini" id="doneX" type="button">닫기</button></h2>
+    <p class="dmsg" id="doneMsg"></p>
+    <ol class="dsteps" id="doneSteps"></ol>
+    <div class="dwarn hide" id="doneInapp">앱 안에서는 저장이 안 될 수 있어요. <button type="button" id="doneGo">다른 브라우저로 열기</button></div>
+    <div id="doneAd"><span class="ad-lab">광고</span><div class="ad-slot" id="ad-done"></div></div>
+  </section>
+</main>
+
+<aside class="side">
+  <!-- 광고 자리 ② PC 옆 칸 맨 위 · 320×50 (휴대폰에서는 숨김) -->
+  <div class="ad-slot" id="ad-side"></div>
+  <section class="card" id="todayCard">
+    <h2>오늘의 탄생화</h2>
+    <button class="today" id="todayBtn" type="button"></button>
+  </section>
+  <section class="card">
+    <h2>열두 달 탄생석</h2>
+    <ul class="stones" id="stoneList"></ul>
+  </section>
+</aside>
+</div>
+
+<div id="info">
+<section class="card" id="guide">
+  <h2>탄생화와 탄생석은 무엇인가요?</h2>
+  <p><b>탄생화</b>는 1년 366일 하루하루에 꽃을 하나씩 정해 두고, 그날 태어난 사람의 꽃으로 삼는 풍습이에요. 꽃마다 붙은 <b>꽃말</b>을 그 사람에게 건네는 축하 말로 쓰지요. 서양의 꽃말 문화에서 나온 목록이 번역되어 널리 퍼진 것으로, 공식으로 정한 기관은 없어서 책이나 글마다 같은 날의 꽃이 조금씩 다르게 적혀 있어요. 이 도구는 <b>우리나라에서 가장 흔히 쓰이는 목록</b>을 여러 자료와 맞춰 보고 따랐습니다.</p>
+  <p><b>탄생석</b>은 태어난 달마다 정한 보석이에요. 오늘날 쓰는 목록은 1912년 미국 보석상 협회가 정한 것을 바탕으로 몇 번 고쳐진 것이고, 한 달에 보석이 둘 이상인 달도 있어요. 아래 표의 「함께 쓰는 보석」이 그 경우입니다.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>달</th><th>탄생석</th><th>빛깔</th><th>흔히 쓰는 뜻</th><th>함께 쓰는 보석</th></tr></thead>
+    <tbody id="stoneTable"></tbody>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>음력 생일이라면?</h2>
+  <p>탄생화와 탄생석은 <b>양력 날짜</b>로 정해진 목록이에요. 음력으로 생일을 지내는 분은 <b>태어난 해의 음력 날짜를 양력으로 바꾼 날</b>로 찾으면 됩니다. 음력과 양력의 차이는 해마다 달라서 태어난 해를 꼭 넣어야 해요. 위에서 「음력 생일」을 고르고 태어난 해와 날짜를 넣으면 바뀐 양력 날짜와 그날의 꽃을 함께 보여 줍니다(1900~2049년, 한국천문연구원 음양력 자료 기준).</p>
+  <p>윤달에 태어났다면 「윤달」을 함께 표시하세요. 그해에 없는 윤달이나 작은달의 30일처럼 실제로 없는 날짜를 넣으면 알려 드려요.</p>
+</section>
+
+<section class="card">
+  <h2>이렇게 써 보세요</h2>
+  <ol>
+    <li><b>생일 선물에 한 줄</b> — 꽃다발이나 선물에 「그날의 탄생화는 ○○, 꽃말은 △△」 카드를 함께 넣으면 받는 사람이 오래 기억해요.</li>
+    <li><b>탄생석 고르기</b> — 반지·목걸이를 고를 때 그달 탄생석과 「함께 쓰는 보석」을 비교해 보세요. 진주·오팔·터키석처럼 무른 보석은 매일 끼는 반지보다 목걸이·귀걸이에 잘 어울려요.</li>
+    <li><b>가족 달력</b> — 「가족·친구 모아 보기」에 생일을 넣어 두면 생일까지 남은 날과 각자의 꽃이 한눈에 보여요.</li>
+  </ol>
+</section>
+
+<section class="card faq">
+  <h2>자주 묻는 질문</h2>
+  <details><summary>다른 곳에서 본 탄생화와 달라요.</summary>
+    <p>탄생화 목록은 정해진 기관이 없어 출처마다 조금씩 달라요. 같은 날에 꽃이 둘 이상 적힌 곳도 있고, 일본에서 쓰는 목록은 아예 다릅니다. 이 도구는 국내에서 가장 널리 쓰이는 목록을 따랐고, 꽃말도 흔히 쓰는 짧은 말로 줄였어요. 선물에 쓸 때는 마음에 드는 쪽을 고르셔도 괜찮아요.</p></details>
+  <details><summary>이끼·풀의 싹처럼 꽃이 아닌 날도 있어요.</summary>
+    <p>널리 쓰이는 목록에는 이끼·양치식물·나무 같은 식물도 들어 있어요. 꽃이 피지 않는 식물도 「끈기」「성실」처럼 좋은 뜻을 담고 있으니 그대로 건네도 좋습니다.</p></details>
+  <details><summary>꽃 그림이 실제 꽃과 똑같나요?</summary>
+    <p>아니에요. 366가지 식물을 모양(데이지형·장미형·종 모양·꽃대형·나뭇가지 등)과 색으로 나누어 그린 <b>그림 아이콘</b>이에요. 실제 생김새는 꽃 이름으로 사진을 찾아보세요.</p></details>
+  <details><summary>2월 29일생은 어떻게 하나요?</summary>
+    <p>2월 29일에도 탄생화가 따로 있어요. 생일을 평년에 챙길 때는 2월 28일이나 3월 1일의 꽃을 함께 건네기도 합니다.</p></details>
+  <details><summary>탄생석 뜻은 정해져 있나요?</summary>
+    <p>보석의 뜻도 나라와 자료마다 표현이 조금씩 달라요. 표에는 우리나라에서 흔히 쓰는 말을 적었습니다. 보석의 가격·품질·진위는 이 도구와 관계없으니 살 때는 감정서와 판매처를 꼭 확인하세요.</p></details>
+  <details><summary>입력한 이름과 생일은 어디에 저장되나요?</summary>
+    <p>「가족·친구 모아 보기」 목록은 이 기기의 브라우저에만 저장되고 어디에도 보내지 않아요. 카드 링크에는 날짜·이름·문구가 주소 안에 그대로 들어가니, 링크는 보낼 사람에게만 보내 주세요.</p></details>
+</section>
+
+<section class="card">
+  <h2>같이 보면 좋은 도구</h2>
+  <div class="rel"><a href="https://hwj-hub.github.io/greeting_card/" target="_blank" rel="noopener">연하장·카드 만들기</a><a href="https://hwj-hub.github.io/letter_paper/" target="_blank" rel="noopener">편지지 만들기</a><a href="https://hwj-hub.github.io/tarot_card/" target="_blank" rel="noopener">타로카드 뽑기</a><a href="https://hwj-hub.github.io/dream_interpretation/" target="_blank" rel="noopener">꿈해몽 풀이</a><a href="https://hwj-hub.github.io/name_compatibility/" target="_blank" rel="noopener">이름궁합 테스트</a><a href="https://hwj-hub.github.io/color_palette/" target="_blank" rel="noopener">색 조합 팔레트</a></div>
+</section>
+</div>
+
+<footer>탄생화·탄생석 찾기 · 무료 · 회원가입 없음 · 기록은 이 기기에만 저장됩니다<br>탄생화·꽃말·탄생석 뜻은 널리 쓰이는 목록을 따른 참고용이며 자료마다 다를 수 있습니다. 꽃 그림은 이해를 돕는 아이콘입니다.</footer>
+</div>
+
+<!-- 앱 안(네이버·카카오톡 등) 안내 창 -->
+<div class="iamodal" id="iaModal" role="dialog" aria-modal="true" aria-labelledby="iaTitle">
+  <div class="iasheet">
+    <div class="iaic">📱</div>
+    <h2 id="iaTitle">앱 안에서는 저장이 안 될 수 있습니다</h2>
+    <p class="iap" id="iaDesc"></p>
+    <ol class="iasteps" id="iaSteps"></ol>
+    <button class="iabtn" id="iaGo2" type="button">크롬에서 열기</button>
+    <p class="iafine"><button type="button" id="iaStay">그냥 볼게요</button></p>
+  </div>
+</div>
+<!-- 광고 자리 ④ 하단 오버형 · 320×50 — 아래쪽 안내 글을 읽는 구간에서만 올라오고, 찾기·카드 화면을 보는 중에는 내려가 있습니다. -->
+<div id="anchor"><span class="amk">광고</span><div class="ad-slot" id="ad-anchor"></div>
+  <button class="axl" id="anchorX" type="button" aria-label="광고 닫기">✕</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ════════════════════════════════════════════════════════════
+   탄생화·탄생석 찾기 — 라이브러리 없이 순수 JS, 서버 없음
+   366일 탄생화·꽃말 · 열두 달 탄생석 · 음력 생일 변환(1900~2049) · 생일 카드 PNG · 카드 링크(#d=)
+   ════════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = s => String(s).replace(/[&<>"']/g, c => ESC[c]);
+let toastT = 0;
+function toast(msg, ms) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms || 2600);
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ── 받침 따라 조사 ── 이름 뒤에는 되도록 「님」을 붙여 조사를 피하지만, 그래도 필요한 곳에서 쓴다 */
+function hasBatchim(s) {
+  const c = String(s).trim().slice(-1); const code = c.charCodeAt(0);
+  if (code >= 0xAC00 && code <= 0xD7A3) return (code - 0xAC00) % 28 !== 0;
+  if (/[0-9]/.test(c)) return '0136789'.indexOf(c) >= 0;
+  if (/[a-z]/i.test(c)) return /[lmnr]/i.test(c);
+  return false;
+}
+const josa = (s, a, b) => s + (hasBatchim(s) ? a : b);
+
+function copyText(text, okMsg) {
+  const done = () => toast(okMsg || '복사했어요.');
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done)); return; }
+  } catch (e) { /* 아래로 */ }
+  fallbackCopy(text, done);
+}
+const canvasBlob = (cv, type, q) => new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('toBlob')), type || 'image/png', q));
+function download(blob, name) {
+  if (IA.on) { downloadInApp(blob, name); return; }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('birth_flower.' + k) || 'null'); localStorage.setItem('birth_flower.' + k, JSON.stringify(v)); } catch (e) { return null; } }
+
+const baseUrl = () => location.href.split('#')[0].split('?')[0];
+function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+/* 탄생화 366일 — gen_data.py 가 flowers_raw.json 에서 만든다(손으로 고치지 말 것)
+   [이름, 꽃말, 그림 갈래, 꽃잎 색, 가운데 색, 꽃잎 수] · 1월 1일부터 12월 31일까지, 2월 29일 포함 */
+const FLOWERS = [["스노드롭","희망","bell","#f7f4ef","",0],
+["노란 수선화","사랑에 답하여","lily","#f7c833","#f08a3c",0],
+["사프란","후회 없는 청춘","daisy","#9b6ad6","#f7c833",18],
+["히아신스","차분한 사랑","spike","#5b8de8","",0],
+["노루귀","인내","cup","#c7a3e6","#2a1f2d",0],
+["흰 제비꽃","순진무구한 사랑","pansy","#f7f4ef","",0],
+["튤립","실연","tulip","#d9334a","",0],
+["보랏빛 제비꽃","사랑","pansy","#9b6ad6","",0],
+["노란 제비꽃","수줍은 사랑","pansy","#f7c833","",0],
+["회양목","참고 견뎌냄","leafy","#3f8a5f","",0],
+["측백나무","견고한 우정","leafy","#3f8a5f","",0],
+["스위트 알리섬","빼어난 미모","tiny","#f7f4ef","#f7c833",0],
+["수선화","신비","lily","#f7c833","#f08a3c",0],
+["시클라멘","내성적 성격","bell","#d0499a","",0],
+["가시","엄격","leafy","#4c9a55","",0],
+["노란 히아신스","승부","spike","#f7c833","",0],
+["수영","친근한 정","leafy","#5fae4f","",0],
+["어저귀","억측","spike","#f7c833","",0],
+["소나무","불로장수","leafy","#4c9a55","",0],
+["미나리아재비","천진난만","cup","#f7c833","#2a1f2d",0],
+["담쟁이덩굴","우정","leafy","#3f8a5f","",0],
+["이끼","모성애","leafy","#4c9a55","",0],
+["부들","순종","cluster","#a8744a","",0],
+["가을 사프란","절도의 미","daisy","#c7a3e6","#f7c833",18],
+["점나도나물","순진","tiny","#f7f4ef","#f7c833",0],
+["미모사","예민한 마음","cluster","#f7c833","",0],
+["마가목","게으름을 모르는 마음","berry","#d9334a","",0],
+["검은 포플러","용기","leafy","#4c9a55","",0],
+["이끼","모성애","leafy","#4c9a55","",0],
+["마시 메리골드","반드시 오고야 말 행복","daisy","#f7c833","#c47a1a",18],
+["노란 사프란","청춘의 환희","daisy","#f7c833","#c47a1a",18],
+["앵초","젊은 시절과 고뇌","five","#f49ac1","",0],
+["모과","평범","berry","#e3b23c","",0],
+["황새냉이","그대에게 바친다","tiny","#f7f4ef","",0],
+["빨간 앵초","돌보지 않는 아름다움","five","#d9334a","",0],
+["양치식물","사랑스러움","leafy","#3f8a5f","",0],
+["바위솔","가사에 근면","leafy","#4c9a55","",0],
+["물망초","나를 잊지 말아요","tiny","#5b8de8","#f7c833",0],
+["범의귀","절실한 애정","tiny","#f7f4ef","",0],
+["은매화","사랑의 속삭임","rose","#f7f4ef","",0],
+["서향","영광","rose","#f49ac1","",0],
+["멜리사","동정","leafy","#4c9a55","",0],
+["쥐꼬리망초","가련미의 극치","spike","#c7a3e6","",0],
+["갈풀","끈기","leafy","#4c9a55","",0],
+["캐모마일","역경에 굴하지 않는 강인함","daisy","#f7f4ef","#f7c833",18],
+["삼나무","그대를 위해 살다","leafy","#4c9a55","",0],
+["월계수","명예","leafy","#4c9a55","",0],
+["야생화","친숙한 자연","five","#f49ac1","",0],
+["미나리아재비","천진난만","cup","#f7c833","#2a1f2d",0],
+["떡갈나무","붙임성이 좋음","leafy","#c58b3a","",0],
+["칼미아","커다란 희망","bell","#f49ac1","",0],
+["네모필라","애국심","tiny","#8fc0f0","#f7c833",0],
+["무궁화","미묘한 아름다움","cup","#f49ac1","#2a1f2d",0],
+["살구꽃","아가씨의 수줍음","five","#f9c6d8","",0],
+["빈카","즐거운 추억","five","#7c5cc4","",0],
+["사향장미","변덕스러운 사랑","rose","#f7f4ef","",0],
+["아도니스","추억","cup","#d9334a","#2a1f2d",0],
+["아라비아의 별","순수","daisy","#f7f4ef","#f7c833",18],
+["보리","일치단결","berry","#e3b23c","",0],
+["아르메리아","배려","cluster","#f49ac1","",0],
+["수선화","자존","lily","#f7c833","#f08a3c",0],
+["미나리아재비","아름다운 인격","cup","#f7c833","#2a1f2d",0],
+["자운영","나의 행복","cluster","#d0499a","",0],
+["나무딸기","애정","berry","#d9334a","",0],
+["수레국화","행복감","daisy","#5b8de8","#f7c833",18],
+["데이지","명랑","daisy","#f7f4ef","#f7c833",18],
+["황새냉이","사무치는 그리움","tiny","#f7f4ef","",0],
+["밤꽃","진심","spike","#f6e7b9","",0],
+["낙엽송","대담","leafy","#c58b3a","",0],
+["느릅나무","고귀함","leafy","#5fae4f","",0],
+["씀바귀","순박함","daisy","#f7c833","#c47a1a",18],
+["수양버들","사랑의 슬픔","leafy","#5fae4f","",0],
+["산옥잠화","사랑의 망각","bell","#f7f4ef","",0],
+["아몬드","희망","five","#f9c6d8","",0],
+["독당근","죽음도 아깝지 않음","cluster","#f7f4ef","",0],
+["박하","미덕","leafy","#5fae4f","",0],
+["콩꽃","반드시 오고야 말 행복","orchid","#7c5cc4","",0],
+["아스파라거스","무변화","leafy","#4c9a55","",0],
+["치자나무","한없는 즐거움","rose","#f7f4ef","",0],
+["보라색 튤립","영원한 애정","tulip","#d9334a","",0],
+["벚꽃난","인생의 출발","orchid","#f9c6d8","",0],
+["당아욱","은혜","cup","#f49ac1","#2a1f2d",0],
+["글라디올러스","정열적인 사랑","spike","#f27c6d","",0],
+["금영화","희망","cup","#f08a3c","#2a1f2d",0],
+["덩굴성 식물","아름다움","leafy","#6aa84f","",0],
+["흰 앵초","첫사랑","five","#f7f4ef","",0],
+["칼세올라리아","도움","spike","#f7c833","",0],
+["꽃아카시아나무","품위","cluster","#f7f4ef","",0],
+["우엉","괴롭히지 말아요","daisy","#d0499a","#f7c833",18],
+["금작화","청초","spike","#f7c833","",0],
+["흑종초","꿈길의 애정","cup","#8fc0f0","#2a1f2d",0],
+["아몬드","진실한 사랑","five","#f9c6d8","",0],
+["아네모네","기대","cup","#9b6ad6","#2a1f2d",0],
+["나팔수선화","존경","lily","#f7c833","#f08a3c",0],
+["빨간 아네모네","그대를 사랑해","cup","#d9334a","#2a1f2d",0],
+["무화과","풍부","berry","#9b6ad6","",0],
+["아도니스","영원한 행복","cup","#d9334a","#2a1f2d",0],
+["공작고사리","신명","leafy","#3f8a5f","",0],
+["금작화","박애","spike","#f7c833","",0],
+["벚나무","정신미","five","#f9c6d8","",0],
+["빈카","즐거운 추억","five","#7c5cc4","",0],
+["꽃고비","와 주세요","five","#5b8de8","",0],
+["복사꽃","사랑의 노예","five","#f49ac1","",0],
+["페르시아 국화","경쟁심","daisy","#f49ac1","#f7c833",18],
+["흰 나팔꽃","넘치는 기쁨","bell","#f7f4ef","",0],
+["펜 오키드","훌륭함","orchid","#c7a3e6","",0],
+["튤립","아름다운 눈동자","tulip","#d9334a","",0],
+["독일 창포","멋진 결혼","iris","#7c5cc4","",0],
+["자운영","그대의 관대한 사랑","cluster","#d0499a","",0],
+["참제비고깔","청명","spike","#5b8de8","",0],
+["배나무","온화한 애정","five","#f7f4ef","",0],
+["수양버들","내 가슴의 슬픔","leafy","#5fae4f","",0],
+["과꽃","믿음직한 사랑","daisy","#9b6ad6","#f7c833",18],
+["도라지","상냥하고 따뜻함","five","#7c5cc4","",0],
+["제라늄","결실","cluster","#d9334a","",0],
+["중국 패모","위엄","bell","#f08a3c","",0],
+["논냉이","불타는 애정","tiny","#f7f4ef","",0],
+["수련","청순한 마음","lotus","#f9c6d8","",0],
+["빨간 앵초","비할 바 없는 아름다움","five","#d9334a","",0],
+["동백나무","매력","rose","#d9334a","",0],
+["금사슬나무","슬픈 아름다움","cluster","#f7c833","",0],
+["카우슬립 앵초","젊은 날의 슬픔","bell","#f7c833","",0],
+["미나리아재비","천진난만함","cup","#f7c833","#2a1f2d",0],
+["민들레","신탁","daisy","#f7c833","#c47a1a",18],
+["딸기","존중과 애정","berry","#d9334a","",0],
+["은방울꽃","섬세함","bell","#f7f4ef","",0],
+["비단향나무꽃","영원한 아름다움","spike","#f49ac1","",0],
+["딸기","사랑과 존경","berry","#d9334a","",0],
+["수련","청순한 마음","lotus","#f9c6d8","",0],
+["겹벚꽃","정숙·단아함","carnation","#f49ac1","",0],
+["꽃창포","우아한 마음","iris","#9b6ad6","",0],
+["사과","유혹","berry","#d9334a","",0],
+["라일락","사랑의 싹","cluster","#c7a3e6","",0],
+["산사나무","유일한 사랑","cluster","#f7f4ef","",0],
+["매발톱꽃","승리의 맹세","pansy","#9b6ad6","",0],
+["물망초","진실한 사랑","tiny","#5b8de8","#f7c833",0],
+["조밥나물","선언","daisy","#f7c833","#c47a1a",18],
+["노란 튤립","사랑의 표시","tulip","#f7c833","",0],
+["옥슬립 앵초","첫사랑","bell","#f7c833","",0],
+["아리스타타","아름다움의 소유자","daisy","#f7c833","#c47a1a",18],
+["괭이밥","빛나는 마음","tiny","#f7c833","#f7c833",0],
+["담홍색 참제비고깔","자유","spike","#5b8de8","",0],
+["귀고리꽃","열렬한 마음","bell","#d0499a","",0],
+["풀의 싹","첫사랑의 추억","leafy","#5fae4f","",0],
+["헬리오트로프","사랑이여 영원하라","tiny","#7c5cc4","#f7c833",0],
+["삼색제비꽃","순애","pansy","#7c5cc4","",0],
+["올리브나무","평화","leafy","#4c9a55","",0],
+["데이지","순수한 마음","daisy","#f7f4ef","#f7c833",18],
+["박하","미덕","leafy","#5fae4f","",0],
+["토끼풀","쾌활","tiny","#f7f4ef","#f7c833",0],
+["보랏빛 라일락","사랑의 싹이 트다","cluster","#9b6ad6","",0],
+["무릇","강한 자제력","cluster","#c7a3e6","",0],
+["연분홍 장미","나의 마음 그대만이 아네","rose","#f9c6d8","",0],
+["빨간 매발톱꽃","솔직","pansy","#d9334a","",0],
+["아마","감사","leafy","#4c9a55","",0],
+["장미","아름답게 빛나는 얼굴","rose","#d9334a","",0],
+["메리골드","가련한 애정","daisy","#f08a3c","#f7c833",18],
+["노란 붓꽃","믿는 자의 행복","iris","#f7c833","",0],
+["슈미트티아나","사모하는 마음","daisy","#f7c833","#c47a1a",18],
+["재스민","사랑스러움","rose","#f7f4ef","",0],
+["스위트피","우아한 추억","orchid","#f49ac1","",0],
+["수염패랭이꽃","의협심","carnation","#d9334a","",0],
+["중국 패모","위엄","bell","#f08a3c","",0],
+["레제다 오도라타","매력","tiny","#f6e7b9","#f7c833",0],
+["디기탈리스","가슴 속의 생각","spike","#d0499a","",0],
+["뚜껑별꽃","추상","tiny","#5b8de8","#f7c833",0],
+["카네이션","정열","carnation","#f49ac1","",0],
+["튜베로즈","위험한 쾌락","bell","#f7f4ef","",0],
+["토끼풀","감화","tiny","#f7f4ef","#f7c833",0],
+["백리향","용기","leafy","#3f8a5f","",0],
+["장미","사랑","rose","#d9334a","",0],
+["꼬리풀","달성","tiny","#5b8de8","#f7c833",0],
+["달맞이꽃","자유로운 마음","cup","#f7c833","",0],
+["가막살나무","사랑은 죽음보다 강하다","berry","#d9334a","",0],
+["접시꽃","열렬한 연애","cup","#f49ac1","#2a1f2d",0],
+["버베나","가족의 화합","spike","#d9334a","",0],
+["나팔꽃","덧없는 사랑","bell","#5b8de8","",0],
+["흰 라일락","아름다운 맹세","cluster","#f7f4ef","",0],
+["시계꽃","성스러운 사랑","bell","#7c5cc4","",0],
+["제라늄","그대가 있기에 행복이 있네","cluster","#d9334a","",0],
+["빨간 제라늄","그대가 있어 사랑이 있네","cluster","#d9334a","",0],
+["인동","사랑의 인연","bell","#f6e7b9","",0],
+["단양쑥부쟁이","태만","daisy","#c7a3e6","#f7c833",18],
+["금어초","욕망","spike","#f49ac1","",0],
+["흰 양귀비","망각","cup","#f7f4ef","#2a1f2d",0],
+["자목련","자연애","tulip","#9b6ad6","",0],
+["라벤더","풍부한 향기","spike","#9b6ad6","",0],
+["해바라기","애모","daisy","#f7c833","#6b4226",30],
+["서양까치밥나무","예상","berry","#d9334a","",0],
+["버드푸트","다시 만날 날까지","five","#f7c833","",0],
+["아이비 제라늄","진실한 애정","cluster","#f49ac1","",0],
+["초롱꽃","감사","bell","#7c5cc4","",0],
+["아스포델","나는 당신의 것","spike","#f7f4ef","",0],
+["좁은잎배풍등","참을 수 없어","five","#7c5cc4","",0],
+["잡초의 꽃","실제적인 사람","leafy","#4c9a55","",0],
+["플록스","온화","cluster","#f49ac1","",0],
+["들장미","사랑스러움","rose","#f49ac1","",0],
+["비단향꽃무","영원한 아름다움","spike","#f49ac1","",0],
+["흰 장미","존경","rose","#f7f4ef","",0],
+["이끼장미","가련함","five","#d0499a","#f7c833",0],
+["백부자","아름답게 빛나다","cluster","#f6e7b9","",0],
+["가지","진실","berry","#7c5cc4","",0],
+["노란 장미","아름다움","rose","#f7c833","",0],
+["패랭이꽃","사모","carnation","#f49ac1","",0],
+["장미","아름다움","rose","#d9334a","",0],
+["연령초","그윽한 마음","bell","#f7f4ef","",0],
+["말오줌나무","열심","berry","#7c5cc4","",0],
+["향쑥","평화","leafy","#3f8a5f","",0],
+["제라늄","진실한 애정","cluster","#d9334a","",0],
+["패랭이꽃","언제나 사랑","carnation","#f49ac1","",0],
+["선인장","불타는 마음","cactus","#f49ac1","",0],
+["서양 보리수","부부애","leafy","#5fae4f","",0],
+["호박","광대함","berry","#f08a3c","",0],
+["빨간 양귀비","위로","cup","#d9334a","#2a1f2d",0],
+["수레국화","행복","daisy","#5b8de8","#f7c833",18],
+["수박풀","아가씨의 아름다운 자태","berry","#f6e7b9","",0],
+["옥수수","재보","berry","#e3b23c","",0],
+["에리카","고독","spike","#f49ac1","",0],
+["능소화","명예","bell","#f08a3c","",0],
+["석류","원숙한 아름다움","berry","#d9334a","",0],
+["진달래","사랑의 희열","five","#d0499a","",0],
+["시스투스","인기","rose","#f49ac1","",0],
+["이끼","모성애","leafy","#4c9a55","",0],
+["빨강무늬 제라늄","위안","cluster","#d9334a","",0],
+["협죽도","위험","five","#f49ac1","",0],
+["골든로드","경계","cluster","#f7c833","",0],
+["저먼더","경애","spike","#9b6ad6","",0],
+["해바라기","광휘","daisy","#f7c833","#6b4226",30],
+["타마린드","사치","berry","#a8744a","",0],
+["튤립나무","전원의 행복","tulip","#f7c833","",0],
+["접시꽃","열렬한 사랑","cup","#f49ac1","#2a1f2d",0],
+["로즈 캠피온","성실","carnation","#d0499a","",0],
+["프리지어","순진·천진난만","bell","#f7c833","",0],
+["짚신나물","감사","spike","#f7c833","",0],
+["스피리아","노력","cluster","#f7f4ef","",0],
+["서양 보리수","부부애","leafy","#5fae4f","",0],
+["금잔화","이별의 슬픔","daisy","#f08a3c","#f7c833",18],
+["안스리움","사랑에 번민하는 마음","bell","#d9334a","",0],
+["하이포시스 오리어","빛을 찾다","daisy","#f7c833","#c47a1a",18],
+["고비","몽상","leafy","#4c9a55","",0],
+["에린지움","비밀스러운 애정","spike","#8fc0f0","",0],
+["꽃담배","그대 있어 외롭지 않네","bell","#f7f4ef","",0],
+["저먼더","담백","spike","#9b6ad6","",0],
+["토끼풀","약속","tiny","#f7f4ef","#f7c833",0],
+["호랑이꽃","나를 사랑해 주세요","lily","#f08a3c","",0],
+["멕시칸 아이비","변화","bell","#7c5cc4","",0],
+["마거리트","마음속에 감춘 사랑","daisy","#f7f4ef","#f7c833",18],
+["뱀무","만족된 사랑","five","#f7c833","",0],
+["느릅나무","신뢰","leafy","#5fae4f","",0],
+["한련","애국심","cup","#f08a3c","",0],
+["오렌지","새색시의 기쁨","berry","#f08a3c","",0],
+["갓","무관심","tiny","#f7c833","",0],
+["갯개미취","추억","daisy","#c7a3e6","#f7c833",18],
+["흰 과꽃","믿는 마음","daisy","#f7f4ef","#f7c833",18],
+["알로에","꽃도 잎새도","leafy","#4c9a55","",0],
+["클레마티스","마음의 아름다움","bell","#9b6ad6","",0],
+["버드나무","솔직","leafy","#4c9a55","",0],
+["마르멜로","유혹","berry","#e3b23c","",0],
+["달리아","화려함","daisy","#d9334a","#f7c833",18],
+["용담","슬픈 그대가 좋아","spike","#5b8de8","",0],
+["에리카","고독","spike","#f49ac1","",0],
+["엉겅퀴","엄격","daisy","#d0499a","#f7c833",18],
+["사초","자중","leafy","#4c9a55","",0],
+["로즈메리","나를 생각해요","leafy","#4c9a55","",0],
+["사프란","후회스러운 청춘","daisy","#9b6ad6","#f7c833",18],
+["퀘이킹 그라스","흥분","leafy","#5fae4f","",0],
+["주목","고상함","leafy","#5fae4f","",0],
+["오렌지","새색시의 기쁨","berry","#f08a3c","",0],
+["메귀리","음악을 좋아함","leafy","#4c9a55","",0],
+["감","자연미","berry","#f08a3c","",0],
+["떡갈나무","사랑은 영원히","leafy","#c58b3a","",0],
+["색비름","애정","cluster","#d9334a","",0],
+["사과","명성","berry","#d9334a","",0],
+["삼나무","웅대","leafy","#4c9a55","",0],
+["빨간 국화","사랑","daisy","#d9334a","#f7c833",18],
+["살구","아가씨의 수줍음","berry","#f08a3c","",0],
+["단풍나무","자제","leafy","#d9502e","",0],
+["홉","순진무구","leafy","#5fae4f","",0],
+["종려나무","승리","leafy","#5fae4f","",0],
+["개암나무","화해","leafy","#4c9a55","",0],
+["전나무","고상함","leafy","#4c9a55","",0],
+["파슬리","승리","leafy","#4c9a55","",0],
+["회향","극찬","leafy","#5fae4f","",0],
+["멜론","포식","berry","#e3b23c","",0],
+["부처꽃","사랑의 슬픔","spike","#d0499a","",0],
+["월귤","반항심","berry","#d9334a","",0],
+["조팝나무","단정한 사랑","cluster","#f7f4ef","",0],
+["흰 국화","진실","daisy","#f7f4ef","#f7c833",18],
+["스위트 바질","좋은 희망","leafy","#4c9a55","",0],
+["이끼장미","순진무구","five","#d0499a","#f7c833",0],
+["포도","신뢰","berry","#7c5cc4","",0],
+["넌출월귤","마음의 고통을 위로","berry","#d9334a","",0],
+["빨간 봉선화","날 건드리지 마세요","orchid","#d9334a","",0],
+["마","운명","leafy","#4c9a55","",0],
+["엉겅퀴","독립","daisy","#d0499a","#f7c833",18],
+["벗풀","신뢰","spike","#f7f4ef","",0],
+["흰 독말풀","경애","bell","#f7f4ef","",0],
+["매화","고결한 마음","five","#f7f4ef","",0],
+["단풍나무","염려","leafy","#d9502e","",0],
+["수영","애정","leafy","#5fae4f","",0],
+["들장미","시","rose","#f49ac1","",0],
+["무궁화","미묘한 아름다움","cup","#f49ac1","#2a1f2d",0],
+["해당화","이끄시는 대로","rose","#d0499a","",0],
+["로벨리아","악의","spike","#5b8de8","",0],
+["칼라","열혈","bell","#f7f4ef","",0],
+["서양모과","유일한 사랑","berry","#a8744a","",0],
+["루피너스","모성애","spike","#7c5cc4","",0],
+["브리오니아","거절","berry","#d9334a","",0],
+["골고사리","진실의 위안","leafy","#4c9a55","",0],
+["단양쑥부쟁이","공훈","daisy","#c7a3e6","#f7c833",18],
+["등골나물","주저","cluster","#c7a3e6","",0],
+["메리골드","이별의 슬픔","daisy","#f08a3c","#f7c833",18],
+["가는동자꽃","기지","carnation","#d9334a","",0],
+["몰약의 꽃","진실","berry","#f6e7b9","",0],
+["부용","섬세한 아름다움","cup","#f9c6d8","#2a1f2d",0],
+["흰 동백","비밀스러운 사랑","rose","#f7f4ef","",0],
+["레몬","진심으로 사모함","berry","#f7c833","",0],
+["레몬 버베나","인내","spike","#f7f4ef","",0],
+["소나무","불로장생","leafy","#4c9a55","",0],
+["황금싸리","겸손","cluster","#f7c833","",0],
+["크리스마스 로즈","추억","bell","#f7f4ef","",0],
+["머위","공평","daisy","#f6e7b9","#f7c833",18],
+["산나리","순결","lily","#f7f4ef","",0],
+["범의귀","비밀","tiny","#f7f4ef","",0],
+["뷰글라스","진실","spike","#5b8de8","",0],
+["초롱꽃","성실","bell","#7c5cc4","",0],
+["매자나무","까다로움","berry","#d9334a","",0],
+["양치식물","성실","leafy","#3f8a5f","",0],
+["가막살나무","사랑은 죽음보다 강하다","berry","#d9334a","",0],
+["개옻나무","현명","leafy","#d9502e","",0],
+["서양톱풀","지도","cluster","#f7f4ef","",0],
+["붉나무","신앙","leafy","#d9502e","",0],
+["과꽃","추상","daisy","#9b6ad6","#f7c833",18],
+["바카리스","개척","cluster","#f6e7b9","",0],
+["낙엽 마른 풀","새봄을 기다림","leafy","#c58b3a","",0],
+["쑥국화","평화","daisy","#f7c833","#c47a1a",18],
+["이끼","모성애","leafy","#4c9a55","",0],
+["라벤더","기대","spike","#9b6ad6","",0],
+["수영","애정","leafy","#5fae4f","",0],
+["앰브로시아","행복한 연애","cluster","#f7c833","",0],
+["바위취","절실한 사랑","tiny","#f7f4ef","",0],
+["양치식물","신뢰","leafy","#3f8a5f","",0],
+["갈대","깊은 애정","leafy","#4c9a55","",0],
+["국화","고결","daisy","#f7f4ef","#f7c833",18],
+["빨간 동백","고결한 이성","rose","#d9334a","",0],
+["단양쑥부쟁이","애국심","daisy","#c7a3e6","#f7c833",18],
+["목화","우수","berry","#f7f4ef","",0],
+["자홍색 국화","사랑","daisy","#f7f4ef","#f7c833",18],
+["소나무","용감","leafy","#4c9a55","",0],
+["서향","불멸","rose","#f49ac1","",0],
+["오리나무","장엄","leafy","#4c9a55","",0],
+["벚꽃난","동감","orchid","#f9c6d8","",0],
+["세이지","가정의 덕","spike","#7c5cc4","",0],
+["스노플레이크","아름다움","bell","#f7f4ef","",0],
+["파인애플","완전무결","berry","#e3b23c","",0],
+["박하","덕","leafy","#5fae4f","",0],
+["백일홍","행복","daisy","#f27c6d","#f7c833",18],
+["플라타너스","천재","leafy","#c58b3a","",0],
+["겨우살이","강한 인내심","berry","#f7f4ef","",0],
+["서양호랑가시나무","선견지명","berry","#d9334a","",0],
+["크리스마스 로즈","추억","bell","#f7f4ef","",0],
+["매화","맑은 마음","five","#f7f4ef","",0],
+["석류","원숙미","berry","#d9334a","",0],
+["꽈리","자연미","berry","#f08a3c","",0],
+["납매","자애","rose","#f7c833","",0],
+["노송나무","불멸","leafy","#5fae4f","",0]];
+/* 열두 달 탄생석 — 뜻은 우리나라에서 흔히 쓰는 말, 함께 쓰는 보석은 미국 보석상 협회 목록 기준 */
+const STONES = [{"n":"가넷","e":"Garnet","c":"#8f1d2c","g":"facet","m":"진실·우정·충실","alt":"","col":"짙은 붉은색"},
+{"n":"자수정","e":"Amethyst","c":"#8a52c4","g":"facet","m":"성실·평화","alt":"","col":"보라색"},
+{"n":"아쿠아마린","e":"Aquamarine","c":"#79cfe0","g":"facet","m":"젊음·행복·침착","alt":"블러드스톤","col":"맑은 물빛"},
+{"n":"다이아몬드","e":"Diamond","c":"#d9ecf7","g":"facet","m":"영원한 사랑·불멸","alt":"","col":"무색 투명"},
+{"n":"에메랄드","e":"Emerald","c":"#1f9a5c","g":"facet","m":"행운·행복","alt":"","col":"초록색"},
+{"n":"진주","e":"Pearl","c":"#efe6dc","g":"pearl","m":"건강·장수·순결","alt":"문스톤·알렉산드라이트","col":"우윳빛"},
+{"n":"루비","e":"Ruby","c":"#c8173a","g":"facet","m":"열정·사랑·평화","alt":"","col":"선명한 붉은색"},
+{"n":"페리도트","e":"Peridot","c":"#9cc43a","g":"facet","m":"부부의 행복·화합","alt":"스피넬·사도닉스","col":"연두색"},
+{"n":"사파이어","e":"Sapphire","c":"#2453b8","g":"facet","m":"성실·진실·덕망","alt":"","col":"짙은 파란색"},
+{"n":"오팔","e":"Opal","c":"#e8eef6","g":"opal","m":"희망·순결","alt":"투르말린","col":"무지갯빛"},
+{"n":"토파즈","e":"Topaz","c":"#f0a432","g":"facet","m":"우정·희망·건강","alt":"시트린","col":"황금빛"},
+{"n":"터키석","e":"Turquoise","c":"#3fb8ad","g":"cabo","m":"성공·승리","alt":"탄자나이트·지르콘","col":"청록색"}];
+
+/* ════════════════════════════════════════════════════════════
+   음력 표 1900~2049 — tools/make_lunar.py 가 korean_lunar_calendar(한국천문연구원 음양력 자료)로 만든다
+   한 해 = [음력 1월 1일의 날짜 번호(1970-01-01 = 0), 윤달(0 = 없음), 달 길이(1 = 30일 · 윤달은 그 달 바로 뒤)]
+   ════════════════════════════════════════════════════════════ */
+const LUN_Y0 = 1900;
+const LUN = [
+  [-25537,8,"0100101101101"],[-25153,0,"010010101110"],[-24799,0,"101001010111"],[-24444,5,"0101001001101"],[-24061,0,"110100100110"],
+  [-23707,0,"110110010101"],[-23352,4,"0110101010101"],[-22968,0,"010101101010"],[-22614,0,"100110101101"],[-22259,2,"0100101011101"],
+  [-21875,0,"010010101110"],[-21521,6,"1010010011011"],[-21137,0,"101001001101"],[-20783,0,"110100100101"],[-20429,5,"1101100101001"],
+  [-20045,0,"101101010101"],[-19690,0,"010101101010"],[-19336,2,"1001011011010"],[-18952,0,"100101011101"],[-18597,7,"0100101011011"],
+  [-18213,0,"010010011011"],[-17859,0,"101001001011"],[-17505,5,"1011001001011"],[-17121,0,"011010101001"],[-16767,0,"101011010100"],
+  [-16413,4,"1011010110101"],[-16028,0,"001010110110"],[-15674,0,"100101011011"],[-15319,2,"0100100110111"],[-14935,0,"010010010111"],
+  [-14581,6,"0110010010110"],[-14198,0,"111001001010"],[-13844,0,"111010100101"],[-13489,5,"0110110101001"],[-13105,0,"010110110101"],
+  [-12750,0,"001010110110"],[-12396,3,"1001010101110"],[-12012,0,"100100101110"],[-11658,7,"1100100101101"],[-11274,0,"110010010101"],
+  [-10920,0,"110101001010"],[-10566,6,"1101101001010"],[-10182,0,"101101101001"],[-9827,0,"010101101101"],[-9472,4,"0010101011011"],
+  [-9088,0,"001001011101"],[-8734,0,"100100101101"],[-8380,2,"1100100101011"],[-7996,0,"101010010101"],[-7642,7,"1101010010101"],
+  [-7258,0,"101101001010"],[-6904,0,"101101010101"],[-6549,5,"0101011010101"],[-6165,0,"010011011011"],[-5810,0,"001001011011"],
+  [-5456,3,"1001001010111"],[-5072,0,"010100101011"],[-4718,8,"1010100101011"],[-4334,0,"011010010101"],[-3980,0,"011010101010"],
+  [-3626,6,"1010110101010"],[-3242,0,"101010110101"],[-2887,0,"010010110110"],[-2533,4,"1010010101110"],[-2149,0,"101001010111"],
+  [-1794,0,"010100100111"],[-1440,3,"0110100100110"],[-1057,0,"110110010101"],[-702,7,"0110101010101"],[-318,0,"010101101010"],[36,0,"100110101101"],
+  [391,5,"0100101011101"],[775,0,"010010101110"],[1129,0,"101001001110"],[1483,4,"1101001001101"],[1867,0,"110100100101"],[2221,8,"1101010101001"],
+  [2605,0,"101101010100"],[2959,0,"110101101010"],[3314,6,"1001011011010"],[3698,0,"100101011011"],[4053,0,"010010011011"],[4407,4,"1010010011011"],
+  [4791,0,"101001001011"],[5145,10,"1011001001011"],[5529,0,"011010100101"],[5883,0,"011011010100"],[6237,6,"1011010110101"],[6622,0,"001010110110"],
+  [6976,0,"100101011011"],[7331,5,"0100100110111"],[7715,0,"010010010111"],[8069,0,"011001001011"],[8423,3,"0110101001010"],[8806,0,"111010100101"],
+  [9161,8,"0110110101001"],[9545,0,"010110101101"],[9900,0,"001010110110"],[10254,5,"1001001101110"],[10638,0,"100100101110"],[10992,0,"110010010110"],
+  [11346,4,"1110010010101"],[11730,0,"110101001010"],[12084,0,"110110100101"],[12439,2,"0101101010101"],[12823,0,"010101101100"],
+  [13177,7,"1010101011011"],[13562,0,"001001011101"],[13916,0,"100100101101"],[14270,5,"1100100101011"],[14654,0,"101010010101"],
+  [15008,0,"101101001010"],[15362,3,"1011101001010"],[15746,0,"101101010101"],[16101,9,"0101010110101"],[16485,0,"010010111010"],
+  [16839,0,"101001011011"],[17194,5,"0101001010111"],[17578,0,"010100101011"],[17932,0,"101010010101"],[18286,4,"1011010010101"],
+  [18670,0,"011010101010"],[19024,0,"101011010101"],[19379,2,"0101010110101"],[19763,0,"010010110110"],[20117,6,"1010010101110"],
+  [20501,0,"101001010111"],[20856,0,"010100100111"],[21210,5,"0110100100110"],[21593,0,"110110010011"],[21948,0,"010110101010"],
+  [22302,3,"1010101101010"],[22686,0,"100101101101"],[23041,11,"0100101011101"],[23425,0,"010010101110"],[23779,0,"101001001101"],
+  [24133,6,"1101001001101"],[24517,0,"110100100101"],[24871,0,"110101010010"],[25225,5,"1101101010100"],[25609,0,"101101101010"],
+  [25964,0,"100101101101"],[26319,2,"0100101011011"],[26703,0,"010010011011"],[27057,7,"1010010010111"],[27441,0,"101001001011"],
+  [27795,0,"101100100101"],[28149,5,"1011010100101"],[28533,0,"011011010100"],[28887,0,"101011011010"]
+];
+/* 음력 → 양력. 해의 달 길이 문자열은 1월부터 차례로, 윤달은 그 달 바로 뒤에 한 칸 더 들어 있다.
+   없는 날짜(작은달 30일·그해에 없는 윤달)는 null */
+function lunarToSolar(y, m, d, leap) {
+  const row = LUN[y - LUN_Y0]; if (!row) return null;
+  const [base, lm, lens] = row;
+  if (leap && lm !== m) return null;
+  let off = 0, k = 0;
+  for (let mm = 1; mm <= 12; mm++) {
+    for (let L = 0; L < (mm === lm ? 2 : 1); L++) {
+      const len = lens[k] === '1' ? 30 : 29;
+      if (mm === m && (L === 1) === !!leap) { if (d < 1 || d > len) return null; const t = new Date(Date.UTC(1970, 0, 1) + (base + off + d - 1) * 864e5); return new Date(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()); }
+      off += len; k++;
+    }
+  }
+  return null;
+}
+
+/* ════════════════════════════════════════════════════════════
+   그림 — 꽃 366가지와 탄생석 12가지를 그림 파일 없이 SVG 로 그린다
+   꽃은 모양 갈래(t)와 색(c: 꽃잎·가운데)만 자료에 적고, 그리는 법은 여기서 고른다.
+   식물도감 그림이 아니라 「어떤 꽃인지 느낌을 주는」 아이콘이다(안내 글에 밝힘).
+   ════════════════════════════════════════════════════════════ */
+let svgUid = 0;
+function hex2rgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, c => c + c); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function mix(a, b, t) {
+  const x = hex2rgb(a), y = hex2rgb(b);
+  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
+}
+const dk = (c, t) => mix(c, '#1b1020', t);
+const lt = (c, t) => mix(c, '#ffffff', t);
+const R2 = n => Math.round(n * 10) / 10;
+function rot(a, inner) { return '<g transform="rotate(' + R2(a) + ' 100 82)">' + inner + '</g>'; }
+/* 작은 결정적 난수 — 날짜마다 모양이 조금씩 달라 보이게 */
+function rng(seed) { let s = (seed * 2654435761) >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+
+const GREEN = '#4c9a55', GREEN2 = '#3b7d45';
+function stem(x0, y0, x1, y1, bend) {
+  const mx = (x0 + x1) / 2 + (bend || 0), my = (y0 + y1) / 2;
+  return '<path d="M' + x0 + ' ' + y0 + ' Q' + mx + ' ' + my + ' ' + x1 + ' ' + y1 + '" stroke="' + GREEN2 + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
+}
+function leaf(x, y, a, len, w, col) {
+  const L = len || 34, W = w || 12;
+  return '<path transform="translate(' + x + ' ' + y + ') rotate(' + a + ')" d="M0 0 C' + (L * .3) + ' ' + (-W) + ' ' + (L * .75) + ' ' + (-W) + ' ' + L + ' 0 C' + (L * .75) + ' ' + W + ' ' + (L * .3) + ' ' + W + ' 0 0Z" fill="' + (col || GREEN) + '"/>' +
+    '<path transform="translate(' + x + ' ' + y + ') rotate(' + a + ')" d="M2 0 L' + (L - 4) + ' 0" stroke="' + dk(col || GREEN, .25) + '" stroke-width="1.4" opacity=".55"/>';
+}
+/* 꽃머리 아래에 붙는 줄기와 잎 두 장 */
+const baseStem = () => stem(100, 128, 100, 196, -6) + leaf(98, 168, -150, 36, 11) + leaf(101, 158, -28, 34, 11);
+function dots(cx, cy, r, n, col, rr, seed) {
+  const R = rng(seed || 7); let s = '';
+  for (let i = 0; i < n; i++) { const a = R() * Math.PI * 2, d = Math.sqrt(R()) * r; s += '<circle cx="' + R2(cx + Math.cos(a) * d) + '" cy="' + R2(cy + Math.sin(a) * d) + '" r="' + (rr || 2) + '" fill="' + col + '"/>'; }
+  return s;
+}
+
+const FL = {
+  /* 데이지·국화·해바라기·코스모스 — 가는 꽃잎이 빙 둘러남 */
+  daisy(c, k, n) {
+    const N = n || 16, p = c[0], ce = c[1] || '#f2b705', R = 60; let s = '';
+    for (let L = 0; L < 2; L++) {
+      const col = L ? p : dk(p, .12), len = L ? R * .9 : R;
+      for (let i = 0; i < N; i++) s += rot(k + i * 360 / N + (L ? 180 / N : 0), '<ellipse cx="100" cy="' + R2(82 - len * .55) + '" rx="' + R2(R * (N > 20 ? .09 : .13)) + '" ry="' + R2(len * .46) + '" fill="' + col + '" stroke="' + dk(p, .18) + '" stroke-width=".8"/>');
+    }
+    return s + '<circle cx="100" cy="82" r="' + R * .3 + '" fill="' + ce + '"/>' + dots(100, 82, R * .24, 26, dk(ce, .35), 1.6, k) + '<circle cx="94" cy="76" r="6" fill="#fff" opacity=".25"/>';
+  },
+  /* 벚꽃·매화·사과꽃처럼 둥근 꽃잎 다섯 장 */
+  five(c, k) {
+    const p = c[0], ce = c[1] || '#f2c14e'; let s = '';
+    for (let i = 0; i < 5; i++) s += rot(k + i * 72, '<path d="M100 82 C78 60 80 30 100 28 C120 30 122 60 100 82Z" transform="scale(1.12) translate(-10.7 -8.8)" fill="' + p + '" stroke="' + dk(p, .2) + '" stroke-width="1"/>' +
+      '<path d="M100 76 L100 46" stroke="' + dk(p, .25) + '" stroke-width="1.2" opacity=".5"/>');
+    for (let i = 0; i < 10; i++) { const a = (k + i * 36) * Math.PI / 180; s += '<line x1="100" y1="82" x2="' + R2(100 + Math.cos(a) * 17) + '" y2="' + R2(82 + Math.sin(a) * 17) + '" stroke="' + dk(ce, .2) + '" stroke-width="1.3"/><circle cx="' + R2(100 + Math.cos(a) * 18) + '" cy="' + R2(82 + Math.sin(a) * 18) + '" r="2.4" fill="' + ce + '"/>'; }
+    return s + '<circle cx="100" cy="82" r="7" fill="' + lt(ce, .2) + '"/>';
+  },
+  /* 장미·동백·작약 — 겹겹이 */
+  rose(c, k) {
+    const p = c[0]; let s = '';
+    for (let i = 0; i < 5; i++) s += rot(k + i * 72, '<circle cx="100" cy="56" r="30" fill="' + p + '" stroke="' + dk(p, .22) + '" stroke-width="1.2"/>');
+    for (let i = 0; i < 5; i++) s += rot(k + 36 + i * 72, '<circle cx="100" cy="66" r="21" fill="' + dk(p, .08) + '" stroke="' + dk(p, .28) + '" stroke-width="1.2"/>');
+    s += '<circle cx="100" cy="82" r="20" fill="' + dk(p, .14) + '"/>';
+    s += '<path d="M100 82 m-3 0 a3 3 0 1 1 6 0 a6 6 0 1 1 -12 0 a10 10 0 1 1 20 0 a14 14 0 1 1 -28 0" fill="none" stroke="' + dk(p, .42) + '" stroke-width="2" stroke-linecap="round" transform="rotate(' + k + ' 100 82)"/>';
+    return s;
+  },
+  /* 양귀비·아네모네·튤립을 위에서 본 모양 — 넓은 꽃잎 네다섯 장과 짙은 가운데 */
+  cup(c, k) {
+    const p = c[0], ce = c[1] || '#2a1f2d'; let s = '';
+    for (let i = 0; i < 5; i++) s += rot(k + i * 72, '<path d="M100 82 C64 70 66 26 100 24 C134 26 136 70 100 82Z" fill="' + (i % 2 ? p : dk(p, .07)) + '" stroke="' + dk(p, .22) + '" stroke-width="1.2"/>');
+    return s + '<circle cx="100" cy="82" r="15" fill="' + ce + '"/>' + dots(100, 82, 20, 22, ce, 1.8, k + 3) + '<circle cx="100" cy="82" r="6" fill="' + lt(ce, .25) + '"/>';
+  },
+  /* 카네이션·패랭이 — 끝이 톱니 진 꽃잎 */
+  carnation(c, k) {
+    const p = c[0]; let s = '';
+    const ring = (R, r, col, off) => {
+      let d = ''; const N = 44;
+      for (let i = 0; i <= N; i++) { const a = (i / N) * Math.PI * 2 + off, rr = i % 2 ? r : R; d += (i ? 'L' : 'M') + R2(100 + Math.cos(a) * rr) + ' ' + R2(82 + Math.sin(a) * rr); }
+      return '<path d="' + d + 'Z" fill="' + col + '" stroke="' + dk(col, .2) + '" stroke-width="1" stroke-linejoin="round"/>';
+    };
+    s += ring(60, 50, p, k / 57) + ring(45, 36, dk(p, .07), k / 40) + ring(30, 22, dk(p, .14), k / 30) + ring(15, 9, dk(p, .22), 0);
+    return s;
+  },
+  /* 팬지·제비꽃 — 다섯 장, 가운데 얼굴 무늬 */
+  pansy(c, k) {
+    const p = c[0], q = c[1] || dk(p, .35); let s = '';
+    s += '<ellipse cx="78" cy="50" rx="27" ry="30" fill="' + dk(p, .12) + '" stroke="' + dk(p, .3) + '"/><ellipse cx="122" cy="50" rx="27" ry="30" fill="' + dk(p, .12) + '" stroke="' + dk(p, .3) + '"/>';
+    s += '<ellipse cx="66" cy="86" rx="25" ry="23" fill="' + p + '" stroke="' + dk(p, .25) + '"/><ellipse cx="134" cy="86" rx="25" ry="23" fill="' + p + '" stroke="' + dk(p, .25) + '"/>';
+    s += '<ellipse cx="100" cy="108" rx="32" ry="26" fill="' + p + '" stroke="' + dk(p, .25) + '"/>';
+    for (let i = -2; i <= 2; i++) s += '<path d="M100 88 L' + (100 + i * 10) + ' ' + (112 - Math.abs(i) * 4) + '" stroke="' + q + '" stroke-width="2.4" stroke-linecap="round"/>';
+    for (let i = -1; i <= 1; i += 2) s += '<path d="M100 84 L' + (100 + i * 26) + ' 88" stroke="' + q + '" stroke-width="2" stroke-linecap="round"/>';
+    return s + '<circle cx="100" cy="86" r="6" fill="#f6c945"/>';
+  },
+  /* 백합·나리·원추리 — 뾰족한 꽃잎 여섯 장과 수술 */
+  lily(c, k) {
+    const p = c[0], ce = c[1] || '#b4532a'; let s = '';
+    for (let i = 0; i < 6; i++) s += rot(k + i * 60, '<path d="M100 82 C86 62 90 34 100 20 C110 34 114 62 100 82Z" fill="' + (i % 2 ? p : dk(p, .08)) + '" stroke="' + dk(p, .25) + '" stroke-width="1"/><path d="M100 78 L100 34" stroke="' + dk(p, .3) + '" stroke-width="1.2" opacity=".55"/>' +
+      dots(100, 58, 7, 4, dk(p, .4), 1.1, i + k));
+    for (let i = 0; i < 6; i++) { const a = (k + 30 + i * 60) * Math.PI / 180; s += '<line x1="100" y1="82" x2="' + R2(100 + Math.cos(a) * 30) + '" y2="' + R2(82 + Math.sin(a) * 30) + '" stroke="' + lt(p, .3) + '" stroke-width="1.6"/><ellipse cx="' + R2(100 + Math.cos(a) * 31) + '" cy="' + R2(82 + Math.sin(a) * 31) + '" rx="2.6" ry="4.4" fill="' + ce + '" transform="rotate(' + R2(k + 30 + i * 60 + 90) + ' ' + R2(100 + Math.cos(a) * 31) + ' ' + R2(82 + Math.sin(a) * 31) + ')"/>'; }
+    return s + '<circle cx="100" cy="82" r="5" fill="' + GREEN + '"/>';
+  },
+  /* 난초 — 꽃받침 셋, 꽃잎 둘, 아래 입술 꽃잎 */
+  orchid(c) {
+    const p = c[0], q = c[1] || dk(p, .35); let s = '';
+    [[-90, 50], [150, 46], [30, 46]].forEach(([a, l]) => { s += rot(a + 90, '<path d="M100 82 C90 66 92 ' + (82 - l * .8) + ' 100 ' + (82 - l) + ' C108 ' + (82 - l * .8) + ' 110 66 100 82Z" fill="' + lt(p, .12) + '" stroke="' + dk(p, .2) + '"/>'); });
+    s += '<ellipse cx="72" cy="76" rx="26" ry="20" fill="' + p + '" stroke="' + dk(p, .22) + '" transform="rotate(-20 72 76)"/><ellipse cx="128" cy="76" rx="26" ry="20" fill="' + p + '" stroke="' + dk(p, .22) + '" transform="rotate(20 128 76)"/>';
+    s += '<path d="M86 88 C80 112 120 112 114 88 C108 96 92 96 86 88Z" fill="' + q + '" stroke="' + dk(q, .25) + '"/>';
+    return s + '<ellipse cx="100" cy="84" rx="7" ry="9" fill="' + lt(p, .55) + '"/><circle cx="100" cy="80" r="3" fill="#f5c542"/>';
+  },
+  /* 붓꽃 — 위로 선 꽃잎 셋, 아래로 처진 꽃잎 셋 */
+  iris(c) {
+    const p = c[0]; let s = '';
+    [-130, -50].forEach(a => { s += rot(a + 90, '<path d="M100 82 C84 64 88 34 100 26 C112 34 116 64 100 82Z" fill="' + lt(p, .1) + '" stroke="' + dk(p, .25) + '"/>'); });
+    s += '<path d="M100 82 C88 62 92 30 100 20 C108 30 112 62 100 82Z" fill="' + lt(p, .1) + '" stroke="' + dk(p, .25) + '"/>';
+    [140, 40, 90].forEach(a => { s += rot(a - 90, '<path d="M100 82 C78 84 76 128 100 136 C124 128 122 84 100 82Z" fill="' + p + '" stroke="' + dk(p, .3) + '"/><path d="M100 92 L100 118" stroke="#f5c542" stroke-width="5" stroke-linecap="round"/>'); });
+    return s;
+  },
+  /* 튤립 — 옆에서 본 컵 모양 */
+  tulip(c) {
+    const p = c[0];
+    return stem(100, 104, 100, 196, 4) + leaf(99, 186, -118, 62, 13) + leaf(101, 178, -62, 58, 12) +
+      '<path d="M66 56 C64 92 80 112 100 112 C120 112 136 92 134 56 C122 66 112 60 100 44 C88 60 78 66 66 56Z" fill="' + p + '" stroke="' + dk(p, .25) + '" stroke-width="1.4"/>' +
+      '<path d="M100 44 C86 64 84 92 100 112 C116 92 114 64 100 44Z" fill="' + dk(p, .12) + '" stroke="' + dk(p, .3) + '" stroke-width="1.2"/>' +
+      '<path d="M76 70 C76 90 84 102 92 106" stroke="#fff" stroke-width="3" opacity=".25" fill="none" stroke-linecap="round"/>';
+  },
+  /* 은방울꽃·초롱꽃·스노드롭 — 휘어진 줄기에 매달린 종 */
+  bell(c, k) {
+    const p = c[0];
+    let s = '<path d="M78 196 C70 130 96 46 150 50" stroke="' + GREEN2 + '" stroke-width="4.5" fill="none" stroke-linecap="round"/>' + leaf(80, 190, -100, 78, 16) + leaf(82, 186, -70, 64, 13);
+    const pts = [[150, 50], [128, 52], [108, 64], [94, 84]];
+    pts.forEach(([x, y], i) => {
+      const r = 16 - i * 1.4;
+      s += '<path d="M' + x + ' ' + y + ' L' + x + ' ' + (y + 10) + '" stroke="' + GREEN2 + '" stroke-width="2"/>' +
+        '<path transform="translate(' + x + ' ' + (y + 10) + ')" d="M' + (-r) + ' ' + (r * 1.5) + ' C' + (-r) + ' 0 ' + (-r * .6) + ' 0 0 0 C' + (r * .6) + ' 0 ' + r + ' 0 ' + r + ' ' + (r * 1.5) + ' L' + (r * .55) + ' ' + (r * 1.25) + ' L0 ' + (r * 1.6) + ' L' + (-r * .55) + ' ' + (r * 1.25) + 'Z" fill="' + p + '" stroke="' + dk(p, .25) + '" stroke-width="1.2"/>';
+    });
+    return s;
+  },
+  /* 라벤더·샐비어·금어초·이삭 — 꽃대에 줄줄이 */
+  spike(c, k) {
+    const p = c[0], R = rng(k + 11); let s = stem(100, 34, 100, 196, 0) + leaf(99, 190, -110, 50, 8) + leaf(101, 184, -70, 46, 8) + leaf(99, 170, -125, 40, 7);
+    for (let i = 0; i < 16; i++) {
+      const y = 36 + i * 7.4, w = 9 + Math.sin(i / 15 * Math.PI) * 9, side = i % 2 ? 1 : -1;
+      s += '<ellipse cx="' + R2(100 + side * w * .55) + '" cy="' + R2(y) + '" rx="' + R2(w * .55) + '" ry="7" fill="' + (R() > .5 ? p : dk(p, .12)) + '" stroke="' + dk(p, .28) + '" stroke-width=".8" transform="rotate(' + (side * 28) + ' ' + R2(100 + side * w * .55) + ' ' + R2(y) + ')"/>';
+    }
+    return s + '<ellipse cx="100" cy="30" rx="5" ry="8" fill="' + lt(p, .15) + '"/>';
+  },
+  /* 수국·라일락·불두화 — 작은 꽃이 둥글게 모임 */
+  cluster(c, k) {
+    const p = c[0], q = c[1] || lt(p, .25), R = rng(k + 5);
+    let s = stem(100, 120, 100, 196, 4) + leaf(98, 176, -150, 46, 18) + leaf(102, 166, -30, 44, 17);
+    for (let i = 0; i < 46; i++) {
+      const a = R() * Math.PI * 2, d = Math.sqrt(R()) * 50, x = 100 + Math.cos(a) * d, y = 78 + Math.sin(a) * d * .88, col = R() > .5 ? p : q, r = 6.5;
+      let f = '';
+      for (let j = 0; j < 4; j++) f += '<ellipse cx="' + R2(x) + '" cy="' + R2(y - r * .62) + '" rx="' + R2(r * .5) + '" ry="' + R2(r * .62) + '" transform="rotate(' + (j * 90 + i * 17) + ' ' + R2(x) + ' ' + R2(y) + ')"/>';
+      s += '<g fill="' + col + '" stroke="' + dk(col, .22) + '" stroke-width=".7">' + f + '</g><circle cx="' + R2(x) + '" cy="' + R2(y) + '" r="1.5" fill="' + dk(col, .4) + '"/>';
+    }
+    return s;
+  },
+  /* 물망초·안개꽃 — 아주 작은 꽃이 흩어짐 */
+  tiny(c, k) {
+    const p = c[0], ce = c[1] || '#f5c542', R = rng(k + 9);
+    let s = stem(100, 70, 100, 196, 0) + stem(100, 130, 70, 60, -6) + stem(100, 120, 134, 54, 6) + leaf(99, 180, -120, 40, 10) + leaf(101, 168, -60, 36, 9);
+    [[100, 60], [70, 52], [134, 46]].forEach(([cx, cy], g) => {
+      for (let i = 0; i < 9; i++) {
+        const a = R() * Math.PI * 2, d = Math.sqrt(R()) * 26, x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d * .8, r = 6;
+        let f = '';
+        for (let j = 0; j < 5; j++) f += '<circle cx="' + R2(x + Math.cos(j * 1.2566 + i) * r * .55) + '" cy="' + R2(y + Math.sin(j * 1.2566 + i) * r * .55) + '" r="' + R2(r * .45) + '"/>';
+        s += '<g fill="' + p + '" stroke="' + dk(p, .2) + '" stroke-width=".6">' + f + '</g><circle cx="' + R2(x) + '" cy="' + R2(y) + '" r="1.6" fill="' + ce + '"/>';
+      }
+    });
+    return s;
+  },
+  /* 연꽃·수련 — 물 위에 핀 뾰족한 꽃잎 */
+  lotus(c) {
+    const p = c[0]; let s = '<ellipse cx="100" cy="150" rx="86" ry="20" fill="#7cc4d6" opacity=".45"/><path d="M40 150 A44 14 0 1 0 128 150 L84 150Z" fill="' + GREEN + '" opacity=".9"/>';
+    const pet = (a, h, w, col) => '<path transform="rotate(' + a + ' 100 136)" d="M100 136 C' + (100 - w) + ' ' + (136 - h * .55) + ' ' + (100 - w * .4) + ' ' + (136 - h * .9) + ' 100 ' + (136 - h) + ' C' + (100 + w * .4) + ' ' + (136 - h * .9) + ' ' + (100 + w) + ' ' + (136 - h * .55) + ' 100 136Z" fill="' + col + '" stroke="' + dk(p, .25) + '" stroke-width="1.1"/>';
+    [-72, 72, -50, 50].forEach(a => { s += pet(a, 64, 22, lt(p, .1)); });
+    [-26, 26].forEach(a => { s += pet(a, 80, 24, p); });
+    s += pet(0, 92, 26, dk(p, .06));
+    return s;
+  },
+  /* 나무·풀·이끼 — 잎이 달린 가지 */
+  leafy(c, k) {
+    const p = c[0] || GREEN, v = Math.round(k / 37) % 3;
+    if (v === 1) {   /* 풀포기 — 가는 잎이 부채처럼 */
+      let s = '';
+      for (let i = 0; i < 9; i++) { const a = -62 + i * 15.5, L = 120 - Math.abs(i - 4) * 12; s += '<path transform="rotate(' + a + ' 100 190)" d="M100 190 C92 ' + (190 - L * .5) + ' 96 ' + (190 - L * .85) + ' 100 ' + (190 - L) + ' C104 ' + (190 - L * .85) + ' 108 ' + (190 - L * .5) + ' 100 190Z" fill="' + (i % 2 ? p : dk(p, .14)) + '"/>'; }
+      return s + '<ellipse cx="100" cy="192" rx="40" ry="6" fill="' + dk(p, .3) + '" opacity=".35"/>';
+    }
+    if (v === 2) {   /* 곧은 줄기에 마주난 잎 */
+      let s = stem(100, 24, 100, 196, 0);
+      for (let i = 0; i < 6; i++) { const y = 40 + i * 26, L = 26 + i * 5; s += leaf(102, y, -25, L, 10 + i, i % 2 ? p : dk(p, .1)) + leaf(98, y + 6, -155, L, 10 + i, i % 2 ? dk(p, .1) : p); }
+      return s + leaf(100, 30, -90, 20, 8, lt(p, .1));
+    }
+    let s = '<path d="M60 190 C80 150 96 110 140 36" stroke="#7a5a3a" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    for (let i = 0; i < 7; i++) {
+      const t = i / 6, x = 60 + (140 - 60) * t + Math.sin(t * 3) * 6, y = 190 - (190 - 36) * t;
+      s += leaf(R2(x), R2(y), (i % 2 ? -20 : -160) + (i % 2 ? -1 : 1) * 10, 40 - i * 2.5, 12 - i * .6, i % 3 ? p : dk(p, .12));
+    }
+    return s;
+  },
+  /* 열매가 달린 가지 */
+  berry(c, k) {
+    const p = c[0], R = rng(k + 2);
+    let s = '<path d="M50 190 C76 150 110 100 150 40" stroke="#7a5a3a" stroke-width="5" fill="none" stroke-linecap="round"/>' + leaf(70, 160, -160, 46, 14) + leaf(110, 98, -15, 46, 14) + leaf(132, 66, -150, 40, 12);
+    [[92, 126], [108, 136], [100, 112], [128, 84], [140, 96]].forEach(([x, y]) => {
+      const r = 12 + R() * 4;
+      s += '<line x1="' + (x - 6) + '" y1="' + (y - 18) + '" x2="' + x + '" y2="' + (y - r + 2) + '" stroke="' + GREEN2 + '" stroke-width="2"/><circle cx="' + x + '" cy="' + y + '" r="' + R2(r) + '" fill="' + p + '" stroke="' + dk(p, .3) + '"/><circle cx="' + R2(x - r * .35) + '" cy="' + R2(y - r * .35) + '" r="' + R2(r * .28) + '" fill="#fff" opacity=".45"/>';
+    });
+    return s;
+  },
+  /* 선인장 */
+  cactus(c) {
+    const p = c[0] || '#f472b6';
+    return '<path d="M60 196 L140 196 L132 168 L68 168Z" fill="#c2703d"/>' +
+      '<rect x="84" y="62" width="32" height="108" rx="16" fill="' + GREEN + '"/><rect x="58" y="96" width="22" height="46" rx="11" fill="' + GREEN + '"/><path d="M70 136 L70 140 L86 140" stroke="' + GREEN + '" stroke-width="12" fill="none"/><rect x="120" y="84" width="22" height="40" rx="11" fill="' + GREEN + '"/><path d="M130 118 L130 124 L114 124" stroke="' + GREEN + '" stroke-width="12" fill="none"/>' +
+      '<path d="M100 70 L100 164 M92 74 L92 160 M108 74 L108 160" stroke="' + GREEN2 + '" stroke-width="1.4"/>' +
+      [0, 72, 144, 216, 288].map(a => '<ellipse cx="100" cy="46" rx="8" ry="13" fill="' + p + '" stroke="' + dk(p, .25) + '" transform="rotate(' + a + ' 100 58)"/>').join('') +
+      '<circle cx="100" cy="58" r="6" fill="#fde68a"/>';
+  }
+};
+const HEAD = { daisy: 1, five: 1, rose: 1, cup: 1, carnation: 1, pansy: 1, lily: 1, orchid: 1, iris: 1 };
+
+/* 꽃 그림 한 장. f = { t, c:[꽃잎, 가운데], n } , key = 날짜 번호(모양을 조금씩 바꾼다) */
+function flowerSVG(f, size, key, bg) {
+  const t = FL[f.t] ? f.t : 'five', k = ((key || 0) * 37) % 360;
+  let inner = FL[t](f.c || ['#f472b6'], k, f.n);
+  if (HEAD[t]) inner = baseStem() + '<g transform="translate(100 82) scale(.86) translate(-100 -82)">' + inner + '</g>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="' + size + '" height="' + size + '" aria-hidden="true">' + (bg ? '<circle cx="100" cy="100" r="98" fill="' + bg + '"/>' : '') + inner + '</svg>';
+}
+
+/* 탄생석 그림. s = { g: facet|pearl|opal|cabo, c } */
+function gemSVG(s, size) {
+  const id = 'g' + (++svgUid), c = s.c;
+  let body = '';
+  if (s.g === 'pearl') {
+    body = '<defs><radialGradient id="' + id + '" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="' + c + '"/><stop offset="1" stop-color="' + dk(c, .32) + '"/></radialGradient></defs>' +
+      '<circle cx="60" cy="62" r="44" fill="url(#' + id + ')"/><ellipse cx="46" cy="44" rx="12" ry="8" fill="#fff" opacity=".75" transform="rotate(-30 46 44)"/><ellipse cx="74" cy="88" rx="16" ry="6" fill="#f6d6e6" opacity=".35" transform="rotate(-30 74 88)"/>';
+  } else if (s.g === 'opal' || s.g === 'cabo') {
+    body = '<defs><radialGradient id="' + id + '" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="' + lt(c, .6) + '"/><stop offset=".6" stop-color="' + c + '"/><stop offset="1" stop-color="' + dk(c, .3) + '"/></radialGradient></defs>' +
+      '<ellipse cx="60" cy="62" rx="48" ry="38" fill="url(#' + id + ')"/>';
+    if (s.g === 'opal') ['#f9a8d4', '#86efac', '#93c5fd', '#fde68a', '#c4b5fd', '#5eead4'].forEach((col, i) => {
+      const a = i * 1.05 + .4; body += '<ellipse cx="' + R2(60 + Math.cos(a) * 22) + '" cy="' + R2(62 + Math.sin(a) * 15) + '" rx="13" ry="7" fill="' + col + '" opacity=".55" transform="rotate(' + (i * 40) + ' ' + R2(60 + Math.cos(a) * 22) + ' ' + R2(62 + Math.sin(a) * 15) + ')"/>';
+    });
+    else body += '<path d="M24 58 C40 50 46 70 62 62 C76 56 80 74 96 66 M36 82 C48 76 56 90 70 84 M44 40 C54 46 66 36 78 44" stroke="' + dk(c, .55) + '" stroke-width="1.6" fill="none" opacity=".55"/>';
+    body += '<ellipse cx="44" cy="44" rx="14" ry="7" fill="#fff" opacity=".6" transform="rotate(-25 44 44)"/>';
+  } else {
+    /* 라운드 브릴리언트를 위에서 본 모양 — 가운데 팔각 테이블과 둘레 면 */
+    const P = (r, a) => R2(60 + Math.cos(a) * r) + ' ' + R2(62 + Math.sin(a) * r);
+    const A = i => (i / 8) * Math.PI * 2 - Math.PI / 8;
+    let facets = '';
+    for (let i = 0; i < 8; i++) {
+      const a0 = A(i), a1 = A(i + 1), am = (a0 + a1) / 2;
+      facets += '<path d="M' + P(24, a0) + ' L' + P(48, am) + ' L' + P(24, a1) + 'Z" fill="' + (i % 2 ? lt(c, .22) : dk(c, .1)) + '"/>';
+      facets += '<path d="M' + P(24, a0) + ' L' + P(48, a0) + ' L' + P(48, am) + 'Z" fill="' + (i % 2 ? dk(c, .22) : lt(c, .08)) + '"/>';
+      facets += '<path d="M' + P(24, a1) + ' L' + P(48, am) + ' L' + P(48, a1) + 'Z" fill="' + (i % 2 ? dk(c, .32) : c) + '"/>';
+    }
+    let table = ''; for (let i = 0; i < 8; i++) table += (i ? 'L' : 'M') + P(24, A(i));
+    body = '<circle cx="60" cy="62" r="49" fill="' + dk(c, .35) + '"/>' + facets + '<path d="' + table + 'Z" fill="' + lt(c, .3) + '" stroke="' + lt(c, .55) + '" stroke-width="1"/>' +
+      '<path d="M48 50 L58 46 L54 58Z" fill="#fff" opacity=".65"/><circle cx="84" cy="40" r="2.5" fill="#fff"/><path d="M84 30 L84 50 M74 40 L94 40" stroke="#fff" stroke-width="1.2" opacity=".8"/>';
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 124" width="' + size + '" height="' + size + '" aria-hidden="true">' + body + '</svg>';
+}
+
+/* ════════════════════════════════════════════════════════════
+   화면 — 생일로 찾기 · 생일 카드 · 월별 탄생화 · 가족·친구 모아 보기
+   날짜 번호(di) = 1월 1일 0 … 2월 29일 59 … 12월 31일 365 (윤년 기준 366칸)
+   ════════════════════════════════════════════════════════════ */
+const MDAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const MSTART = MDAYS.reduce((a, n, i) => (a.push(i ? a[i - 1] + MDAYS[i - 1] : 0), a), []);
+const di = (m, d) => MSTART[m - 1] + d - 1;
+function md(i) { let m = 0; while (m < 11 && i >= MSTART[m + 1]) m++; return [m + 1, i - MSTART[m] + 1]; }
+const F = i => { const r = FLOWERS[i]; return { name: r[0], mean: r[1], t: r[2], c: [r[3], r[4] || undefined], n: r[5] || 0 }; };
+const dateLabel = i => { const [m, d] = md(i); return m + '월 ' + d + '일'; };
+const today = () => { const t = new Date(); return di(t.getMonth() + 1, t.getDate()); };
+
+const S = { i: today(), cal: 'solar', theme: 'garden', ratio: 'p', msg: 0, people: [] };
+
+/* ── 생일로 찾기 ── */
+function fillDays(sel, m, keep) {
+  /* 음력 달은 큰달 30일·작은달 29일이 해마다 달라 어느 달이든 30일까지 고를 수 있게 둔다(없는 날은 바꿀 때 알려 준다) */
+  const n = sel.id === 'fD' && S.cal === 'lunar' ? 30 : MDAYS[m - 1], v = +sel.value || keep || 1;
+  sel.innerHTML = Array.from({ length: n }, (_, k) => '<option value="' + (k + 1) + '">' + (k + 1) + '일</option>').join('');
+  sel.value = String(Math.min(v, n));
+}
+function initFind() {
+  const ms = $('fM'), ds = $('fD');
+  ms.innerHTML = Array.from({ length: 12 }, (_, k) => '<option value="' + (k + 1) + '">' + (k + 1) + '월</option>').join('');
+  ms.addEventListener('change', () => { fillDays(ds, +ms.value); findNow(); });
+  ds.addEventListener('change', findNow);
+  $('fY').addEventListener('input', () => { if (S.cal === 'lunar') findNow(true); });
+  $('fLeap').addEventListener('change', findNow);
+  $$('#calSeg button').forEach(b => b.addEventListener('click', () => { S.cal = b.dataset.v; syncCal(); findNow(); }));
+  $('rPrev').addEventListener('click', () => show((S.i + 365) % 366, true));
+  $('rNext').addEventListener('click', () => show((S.i + 1) % 366, true));
+  $('rToday').addEventListener('click', () => { setPick(today()); show(today(), true); });
+  $('rCard').addEventListener('click', () => { $('cardCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('rLink').addEventListener('click', () => copyText(baseUrl() + '#d=' + code(S.i), '이 날짜 탄생화 링크를 복사했어요.'));
+  syncCal();
+}
+const code = i => { const [m, d] = md(i); return String(m * 100 + d).padStart(4, '0'); };
+function syncCal() {
+  $$('#calSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.cal)));
+  $('lunarOpt').classList.toggle('hide', S.cal !== 'lunar');
+  if ($('fM').value) fillDays($('fD'), +$('fM').value);
+}
+function setPick(i) { const [m, d] = md(i); $('fM').value = String(m); fillDays($('fD'), m, d); $('fD').value = String(d); }
+/* 음력이면 태어난 해의 양력 날짜로 바꿔서 찾는다 — 탄생화·탄생석은 양력 날짜 기준 */
+function findNow(quiet) {
+  const m = +$('fM').value, d = +$('fD').value;
+  const note = $('lunarNote');
+  if (S.cal === 'solar') { note.textContent = ''; show(di(m, d)); return; }
+  const y = +$('fY').value;
+  if (!(y >= LUN_Y0 && y < LUN_Y0 + LUN.length)) { note.className = 'lnote warn'; note.textContent = '태어난 해를 ' + LUN_Y0 + '~' + (LUN_Y0 + LUN.length - 1) + ' 사이로 넣어 주세요. 음력은 해마다 양력 날짜가 달라서 태어난 해가 있어야 바꿀 수 있어요.'; return; }
+  const r = lunarToSolar(y, m, d, $('fLeap').checked);
+  if (!r) {
+    note.className = 'lnote warn';
+    note.textContent = $('fLeap').checked ? y + '년에는 음력 윤' + m + '월이 없어요. 「윤달」 표시를 꺼 보세요.' : y + '년 음력 ' + m + '월에는 ' + d + '일이 없어요(작은달은 29일까지).';
+    return;
+  }
+  note.className = 'lnote ok';
+  note.innerHTML = '음력 ' + y + '년 ' + ($('fLeap').checked ? '윤' : '') + m + '월 ' + d + '일 = <b>양력 ' + r.getFullYear() + '년 ' + (r.getMonth() + 1) + '월 ' + r.getDate() + '일</b>이에요. 탄생화·탄생석은 이 양력 날짜로 찾았어요.';
+  show(di(r.getMonth() + 1, r.getDate()), false, quiet);
+}
+function show(i, fromNav, quiet) {
+  S.i = i;
+  if (fromNav) { S.cal = 'solar'; syncCal(); setPick(i); $('lunarNote').textContent = ''; }
+  const f = F(i), [m, d] = md(i), st = STONES[m - 1];
+  $('rArt').innerHTML = flowerSVG(f, 210, i);
+  $('rDate').textContent = dateLabel(i) + '의 탄생화';
+  $('rName').textContent = f.name;
+  $('rMean').textContent = f.mean;
+  $('rLeap').classList.toggle('hide', i !== di(2, 29));
+  $('gArt').innerHTML = gemSVG(st, 84);
+  $('gHead').textContent = m + '월 탄생석';
+  $('gName').innerHTML = esc(st.n) + ' <small>' + esc(st.e) + '</small>';
+  $('gMean').textContent = st.m;
+  $('gAlt').textContent = st.alt ? '함께 쓰는 보석: ' + st.alt : '';
+  /* 앞뒤 날짜 미리 보기 */
+  $('rNear').innerHTML = [-2, -1, 1, 2].map(k => { const j = (i + k + 366) % 366, g = F(j); return '<button type="button" class="near" data-i="' + j + '">' + flowerSVG(g, 40, j) + '<span><small>' + dateLabel(j) + '</small>' + esc(g.name) + '</span></button>'; }).join('');
+  $$('#rNear .near').forEach(b => b.addEventListener('click', () => show(+b.dataset.i, true)));
+  store('last', i);
+  drawCard();
+  if (monthOpen() !== m && !quiet) { /* 월별 목록은 사용자가 고른 달을 그대로 둔다 */ }
+  markMonth();
+}
+
+/* ── 생일 카드 ── */
+const MSGS = [
+  '생일 축하해요! 오늘 하루 꽃처럼 활짝 웃는 날이 되길 바라요.',
+  '「{m}」 — 꽃말처럼 좋은 일만 가득한 한 해 보내요.',
+  '늘 고마워요. 이 꽃을 마음으로 전해요.',
+  '새해에도 꽃길만 걸어요. 올해도 잘 부탁해요.'
+];
+function msgText() {
+  if (S.msg === 4) return $('cMsg').value.trim();
+  return MSGS[S.msg].replace('{m}', F(S.i).mean);
+}
+function initCard() {
+  $('cTo').addEventListener('input', drawCardSoon);
+  $('cMsg').addEventListener('input', () => { S.msg = 4; markSeg('#msgSeg', '4'); drawCardSoon(); });
+  $$('#msgSeg button').forEach(b => b.addEventListener('click', () => {
+    S.msg = +b.dataset.v; markSeg('#msgSeg', b.dataset.v);
+    if (S.msg !== 4) $('cMsg').value = msgText();
+    else { $('cMsg').focus(); }
+    drawCardSoon();
+  }));
+  $$('#themeSeg button').forEach(b => b.addEventListener('click', () => { S.theme = b.dataset.v; markSeg('#themeSeg', S.theme); store('theme', S.theme); drawCardSoon(); }));
+  $$('#ratioSeg button').forEach(b => b.addEventListener('click', () => { S.ratio = b.dataset.v; markSeg('#ratioSeg', S.ratio); drawCardSoon(); }));
+  $('cSave').addEventListener('click', saveCard);
+  $('cShare').addEventListener('click', () => {
+    const to = $('cTo').value.trim(), q = ['d=' + code(S.i)];
+    if (to) q.push('to=' + encodeURIComponent(to));
+    q.push('m=' + (S.msg === 4 ? 'x' + encodeURIComponent(msgText().slice(0, 80)) : S.msg));
+    q.push('t=' + S.theme);
+    copyText(baseUrl() + '#' + q.join('&'), '카드 링크를 복사했어요. 받은 사람이 열면 같은 카드가 보여요.');
+  });
+  markSeg('#msgSeg', '0'); markSeg('#themeSeg', S.theme); markSeg('#ratioSeg', S.ratio);
+  $('cMsg').value = msgText();
+}
+function markSeg(sel, v) { $$(sel + ' button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(v)))); }
+let cardT = 0;
+function drawCardSoon() { clearTimeout(cardT); cardT = setTimeout(drawCard, 60); }
+function drawCard() {
+  if (S.msg !== 4) $('cMsg').value = msgText();
+  renderCard($('cCanvas'), { i: S.i, to: $('cTo').value.trim(), msg: msgText(), theme: S.theme, ratio: S.ratio });
+}
+async function saveCard() {
+  const cv = document.createElement('canvas');
+  await renderCard(cv, { i: S.i, to: $('cTo').value.trim(), msg: msgText(), theme: S.theme, ratio: S.ratio, scale: 1 });
+  const blob = await canvasBlob(cv, 'image/png');
+  const [m, d] = md(S.i);
+  download(blob, 'birth_flower_' + String(m).padStart(2, '0') + String(d).padStart(2, '0') + '.png');
+  DONE.show('「' + F(S.i).name + '」 카드 그림을 저장했어요(' + cv.width + '×' + cv.height + ').', [
+    '휴대폰은 <b>내려받기</b>나 <b>파일</b> 앱에서 찾을 수 있어요. 갤러리에 바로 안 보이면 파일 앱에서 「사진에 저장」을 눌러 주세요.',
+    '카톡·문자로 보낼 때는 <b>그림으로 보내기</b>를 고르면 글자가 깨지지 않아요.',
+    '받는 사람이 직접 열어 보게 하려면 위의 <b>카드 링크 복사</b>를 쓰세요.'
+  ]);
+}
+
+/* ── 월별 탄생화 ── */
+let curMonth = 0;
+const monthOpen = () => curMonth;
+function initMonth() {
+  $('mTabs').innerHTML = Array.from({ length: 12 }, (_, k) => '<button type="button" data-m="' + (k + 1) + '">' + (k + 1) + '월</button>').join('');
+  $$('#mTabs button').forEach(b => b.addEventListener('click', () => openMonth(+b.dataset.m)));
+}
+function openMonth(m) {
+  curMonth = m;
+  $$('#mTabs button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.m === m)));
+  const st = STONES[m - 1];
+  $('mStone').innerHTML = gemSVG(st, 46) + '<span><b>' + m + '월 탄생석 · ' + esc(st.n) + '</b><small>' + esc(st.m) + (st.alt ? ' · 함께: ' + esc(st.alt) : '') + '</small></span>';
+  let h = '';
+  for (let d = 1; d <= MDAYS[m - 1]; d++) {
+    const i = di(m, d), f = F(i);
+    h += '<button type="button" class="mi" data-i="' + i + '">' + flowerSVG(f, 46, i) + '<span class="mt"><small>' + d + '일</small><b>' + esc(f.name) + '</b><em>' + esc(f.mean) + '</em></span></button>';
+  }
+  $('mList').innerHTML = h;
+  $$('#mList .mi').forEach(b => b.addEventListener('click', () => { show(+b.dataset.i, true); $('findCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  markMonth();
+}
+function markMonth() { $$('#mList .mi').forEach(b => b.setAttribute('aria-current', String(+b.dataset.i === S.i))); }
+
+/* ── 가족·친구 모아 보기 (이 기기에만 저장) ── */
+function initPeople() {
+  S.people = store('people') || [];
+  const pm = $('pM'), pd = $('pD');
+  pm.innerHTML = Array.from({ length: 12 }, (_, k) => '<option value="' + (k + 1) + '">' + (k + 1) + '월</option>').join('');
+  pm.addEventListener('change', () => fillDays(pd, +pm.value));
+  fillDays(pd, 1);
+  $('pAdd').addEventListener('click', addPerson);
+  $('pName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addPerson(); } });
+  drawPeople();
+}
+function addPerson() {
+  const n = $('pName').value.trim();
+  if (!n) { toast('이름(또는 별명)을 먼저 적어 주세요.'); $('pName').focus(); return; }
+  if (S.people.length >= 30) { toast('30명까지 모을 수 있어요.'); return; }
+  S.people.push({ n: n.slice(0, 12), i: di(+$('pM').value, +$('pD').value) });
+  S.people.sort((a, b) => a.i - b.i);
+  store('people', S.people); $('pName').value = ''; drawPeople();
+}
+function drawPeople() {
+  const box = $('pList');
+  if (!S.people.length) { box.innerHTML = '<p class="muted small pempty">아직 없어요. 이름과 생일을 넣고 「추가」를 누르면 생일 순서대로 탄생화가 모여요.</p>'; $('pSame').textContent = ''; return; }
+  const t = today();
+  box.innerHTML = S.people.map((p, k) => {
+    const f = F(p.i), [m] = md(p.i), left = (p.i - t + 366) % 366;
+    return '<div class="pp"><button type="button" class="pgo" data-i="' + p.i + '">' + flowerSVG(f, 44, p.i) + '<span><b>' + esc(p.n) + '</b><small>' + dateLabel(p.i) + ' · ' + esc(f.name) + ' · ' + esc(STONES[m - 1].n) + '</small><em>' + esc(f.mean) + '</em></span>' +
+      '<i class="dd">' + (left === 0 ? '오늘!' : 'D-' + left) + '</i></button><button type="button" class="px" data-k="' + k + '" aria-label="' + esc(p.n) + ' 지우기">✕</button></div>';
+  }).join('');
+  $$('#pList .pgo').forEach(b => b.addEventListener('click', () => { show(+b.dataset.i, true); $('findCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  $$('#pList .px').forEach(b => b.addEventListener('click', () => { S.people.splice(+b.dataset.k, 1); store('people', S.people); drawPeople(); }));
+  /* 같은 달(같은 탄생석)끼리 */
+  const by = {}; S.people.forEach(p => { const m = md(p.i)[0]; (by[m] = by[m] || []).push(p.n); });
+  const same = Object.keys(by).filter(m => by[m].length > 1).map(m => by[m].join('·') + ' 님은 같은 ' + STONES[m - 1].n + '(' + m + '월)');
+  $('pSame').textContent = same.length ? '💎 ' + same.join(', ') + '이에요.' : '';
+}
+
+/* ── 오늘의 탄생화(옆 칸) · 탄생석 12달 ── */
+function initSide() {
+  const i = today(), f = F(i);
+  $('todayBtn').innerHTML = flowerSVG(f, 72, i) + '<span class="tt"><small>' + dateLabel(i) + '</small><b>' + esc(f.name) + '</b><em>' + esc(f.mean) + '</em></span>';
+  $('todayBtn').addEventListener('click', () => { show(i, true); $('findCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('stoneList').innerHTML = STONES.map((s, k) => '<li><button type="button" data-m="' + (k + 1) + '">' + gemSVG(s, 30) + '<span><b>' + (k + 1) + '월 ' + esc(s.n) + '</b><small>' + esc(s.m) + '</small></span></button></li>').join('');
+  $$('#stoneList button').forEach(b => b.addEventListener('click', () => { openMonth(+b.dataset.m); $('monthCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+}
+
+/* ════════════════════════════════════════════════════════════
+   생일 카드 그림 — 캔버스 1080×1350(세로) 또는 1080×1080(정사각)
+   꽃·보석은 j03 의 SVG 를 그림으로 바꿔 올린다(밖에서 받아 오는 것 없음).
+   ※ 그림 안에 사이트 주소는 넣지 않는다.
+   ════════════════════════════════════════════════════════════ */
+const FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+const THEMES = {
+  garden: { bg: ['#fff1f5', '#fdf6e9'], fg: '#3b2433', sub: '#8a5a72', line: '#f3c6d6', acc: '#d9467a' },
+  night: { bg: ['#1b2145', '#3a2f63'], fg: '#fdf8ff', sub: '#c9c2ee', line: '#5a5390', acc: '#ffd166' },
+  paper: { bg: ['#fbf6ea', '#f3ead4'], fg: '#4a3a24', sub: '#8b7350', line: '#d9c79f', acc: '#a0522d' }
+};
+const imgCache = {};
+function svgImg(svg) {
+  if (imgCache[svg]) return imgCache[svg];
+  const p = new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+  imgCache[svg] = p; return p;
+}
+/* 줄바꿈 — 낱말 단위로 끊고, 한 낱말이 너무 길면 글자 단위 */
+function wrapText(ctx, text, maxW) {
+  const out = []; let line = '';
+  String(text).split(/\s+/).filter(Boolean).forEach(w => {
+    const t = line ? line + ' ' + w : w;
+    if (ctx.measureText(t).width <= maxW) { line = t; return; }
+    if (line) out.push(line);
+    line = '';
+    for (const ch of w) { if (ctx.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch; }
+  });
+  if (line) out.push(line);
+  return out;
+}
+function fitFont(ctx, text, weight, size, maxW, min) {
+  let s = size; ctx.font = weight + ' ' + s + 'px ' + FONT;
+  while (s > (min || 20) && ctx.measureText(text).width > maxW) { s -= 2; ctx.font = weight + ' ' + s + 'px ' + FONT; }
+  return s;
+}
+let cardSeq = 0;
+async function renderCard(cv, o) {
+  const seq = ++cardSeq;
+  const W = 1080, H = o.ratio === 's' ? 1080 : 1350, th = THEMES[o.theme] || THEMES.garden;
+  const f = F(o.i), [m] = md(o.i), st = STONES[m - 1];
+  const [big, gem, small] = await Promise.all([svgImg(flowerSVG(f, 600, o.i)), svgImg(gemSVG(st, 120)), svgImg(flowerSVG(f, 120, o.i + 3))]).catch(() => [null, null, null]);
+  if (seq !== cardSeq && !o.scale) return cv;   /* 더 새 그림이 그려지는 중 */
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, W * .3, H); g.addColorStop(0, th.bg[0]); g.addColorStop(1, th.bg[1]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  /* 꾸밈 */
+  if (o.theme === 'night') {
+    const R = rng(o.i + 1);
+    for (let k = 0; k < 90; k++) { ctx.globalAlpha = .25 + R() * .6; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(R() * W, R() * H, R() * 2.6 + .6, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  } else if (o.theme === 'garden' && small) {
+    const spots = [[90, 110, .9, -20], [990, 150, .7, 25], [70, H - 150, .75, 15], [1000, H - 110, .95, -10]];
+    spots.forEach(([x, y, s, a]) => { ctx.save(); ctx.globalAlpha = .28; ctx.translate(x, y); ctx.rotate(a * Math.PI / 180); ctx.drawImage(small, -60 * s, -60 * s, 120 * s, 120 * s); ctx.restore(); });
+  } else if (o.theme === 'paper') {
+    ctx.strokeStyle = th.line; ctx.lineWidth = 4; ctx.strokeRect(40, 40, W - 80, H - 80);
+    ctx.lineWidth = 1.5; ctx.strokeRect(56, 56, W - 112, H - 112);
+  }
+  const sq = H === 1080;
+  let y = sq ? 92 : 118;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = th.sub; ctx.font = '700 ' + (sq ? 34 : 38) + 'px ' + FONT;
+  ctx.fillText(dateLabel(o.i) + '의 탄생화', W / 2, y);
+  const fs = sq ? 430 : 520;
+  y += sq ? 10 : 22;
+  if (big) ctx.drawImage(big, (W - fs) / 2, y, fs, fs);
+  y += fs + (sq ? 70 : 92);
+  ctx.fillStyle = th.fg;
+  fitFont(ctx, f.name, '900', sq ? 76 : 84, W - 200, 40);
+  ctx.fillText(f.name, W / 2, y);
+  y += sq ? 62 : 74;
+  ctx.fillStyle = th.acc;
+  fitFont(ctx, '「' + f.mean + '」', '800', sq ? 42 : 46, W - 200, 26);
+  ctx.fillText('「' + f.mean + '」', W / 2, y);
+  /* 탄생석 한 줄 */
+  y += sq ? 52 : 66;
+  ctx.font = '700 ' + (sq ? 30 : 32) + 'px ' + FONT;
+  const gl = m + '월 탄생석 ' + st.n + ' · ' + st.m;
+  const gw = ctx.measureText(gl).width, gs = sq ? 50 : 56;
+  const gx = (W - gw - gs - 14) / 2;
+  if (gem) ctx.drawImage(gem, gx, y - gs * .78, gs, gs);
+  ctx.fillStyle = th.sub; ctx.textAlign = 'left'; ctx.fillText(gl, gx + gs + 14, y);
+  ctx.textAlign = 'center';
+  /* 받는 사람·문구 */
+  const msg = (o.msg || '').trim(), to = (o.to || '').trim();
+  if (to || msg) {
+    y += sq ? 34 : 46;
+    ctx.strokeStyle = th.line; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(W / 2 - 160, y); ctx.lineTo(W / 2 + 160, y); ctx.stroke();
+    y += sq ? 56 : 66;
+    if (to) { ctx.fillStyle = th.fg; fitFont(ctx, to + '님께', '800', 40, W - 220, 26); ctx.fillText(to + '님께', W / 2, y); y += 56; }
+    if (msg) {
+      ctx.fillStyle = th.fg; ctx.font = '600 34px ' + FONT;
+      const lines = wrapText(ctx, msg, W - 240).slice(0, sq ? 2 : 3);
+      lines.forEach(l => { ctx.fillText(l, W / 2, y); y += 50; });
+    }
+  }
+  return cv;
+}
+
+/* ════════════════════════════════════════════════════════════
+   인앱 브라우저 (네이버·카카오톡 앱 안에서 열었을 때)
+
+   앱 안 화면은 OS 가 주는 WebView 인데 내려받기 기능이 없다. blob: 주소를 넘기면
+   아무 일도 일어나지 않고 끝난다(카카오 공식 안내: a[download] 는 안드로이드만,
+   iOS 는 data: 주소 방식). 서버가 없는 도구라 응답 헤더로 내려줄 수도 없다.
+     ① 저장은 blob: 대신 data: 주소로 시도한다
+     ② 시작하기 전에 창을 띄워 브라우저를 옮기게 한다 — 다 쓰고 나서 옮기면
+        내용을 다시 써야 한다(내용은 그 탭에만 보관)
+     ③ 아이폰은 사파리를 강제로 열 수 없어 주소 복사 + 메뉴 안내로 간다
+   ════════════════════════════════════════════════════════════ */
+const UA = navigator.userAgent || '';
+const IA = {
+  naver: /NAVER\(inapp/i.test(UA),
+  kakao: /KAKAOTALK/i.test(UA),
+  line: /\bLine\//i.test(UA),
+  ios: /iPhone|iPad|iPod/i.test(UA),
+  android: /Android/i.test(UA)
+};
+IA.on = IA.naver || IA.kakao || IA.line ||
+  /Instagram|FBAN|FBAV|FB_IAB|DaumApps|everytimeApp|band\/|KAKAOSTORY/i.test(UA) ||
+  (IA.android && /;\s*wv\)/i.test(UA));   /* 안드로이드 WebView 표시 */
+
+/* 다른 브라우저로 넘기기. 앱마다 길이 달라 순서대로 고른다 */
+function externalUrl() {
+  const url = location.href;
+  if (IA.kakao) return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+  if (IA.line) return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'openExternalBrowser=1';
+  /* 안드로이드는 크롬을 직접 연다. 크롬이 없으면 fallback 주소로 되돌아온다 */
+  if (IA.android) return 'intent://' + url.replace(/^https?:\/\//i, '') +
+    '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+  return '';          /* 아이폰은 사파리를 강제로 열 수 없다 */
+}
+function copyAddr(guide) {
+  const url = location.href;
+  const done = () => toast(guide ? '주소를 복사했습니다. 사파리를 열고 붙여 넣거나, 오른쪽 아래 메뉴에서 「다른 브라우저로 열기」를 누르세요.' : '주소를 복사했습니다.', 5200);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, () => fallbackCopy(url, done)); return; }
+  } catch (e) { /* 아래로 */ }
+  fallbackCopy(url, done);
+}
+function fallbackCopy(text, done) {
+  const t = document.createElement('textarea');
+  t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+  document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+  try { document.execCommand('copy'); done(); } catch (e) { toast('주소를 길게 눌러 복사해 주세요.', 4200); }
+  t.remove();
+}
+/* 앱 안에서는 blob: 이 통하지 않아 data: 주소로 바꿔 넘긴다.
+   data: 는 문자열이라 너무 크면 앱이 통째로 거부한다 — 상한을 둔다 */
+function downloadInApp(blob, name) {
+  const how = () => '위쪽 「' + $('iaGo').textContent + '」를 눌러 주세요.';
+  if (blob.size > 10 * 1024 * 1024) { toast('앱 안에서는 10MB가 넘는 파일을 저장할 수 없습니다. ' + how(), 5600); return; }
+  const go = href => {
+    const a = document.createElement('a');
+    a.href = href; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  const fr = new FileReader();
+  fr.onload = () => { try { go(fr.result); } catch (e) { /* 안내로 넘어간다 */ } };
+  fr.onerror = () => toast('앱 안에서는 저장이 막혀 있습니다. ' + how(), 5200);
+  fr.readAsDataURL(blob);
+}
+/* 앱 안에서 열렸으면 작성을 막고 창을 띄운다.
+   띠만 띄워 두면 다 채운 뒤에야 저장이 안 되는 걸 알게 되는데,
+   입력은 그 탭에만 있어서 브라우저를 옮기는 순간 처음부터 다시 써야 한다 */
+function initInApp() {
+  if (!IA.on) return;
+  const app = IA.naver ? '네이버 앱' : IA.kakao ? '카카오톡' : IA.line ? '라인' : '앱';
+  const copyOnly = IA.ios && !IA.kakao && !IA.line;   /* 아이폰은 사파리를 강제로 열 수 없다 */
+  /* 카카오·라인은 앱의 자체 통로(kakaotalk:// · openExternalBrowser)로 기본 브라우저가 열린다.
+     크롬을 콕 집어 여는 것은 안드로이드 intent:// 뿐이라 단추 문구와 순서를 나눈다 */
+  const chromeIntent = IA.android && !IA.kakao && !IA.line;
+
+  document.body.classList.add('inapp');
+  $('iaMsg').textContent = app + ' 안에서는 카드 그림 저장이 안 될 수 있어요.';
+  $('doneInapp').classList.remove('hide');
+
+  $('iaDesc').innerHTML = '<b>' + app + '</b> 안에서 열렸습니다. 탄생화 찾기는 그대로 되지만, ' +
+    '<b>카드 그림 저장이 되지 않을 수 있습니다.</b>';
+  const steps = copyOnly
+    ? ['아래 <b>주소 복사</b>를 누르세요.',
+       '오른쪽 아래 <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르거나, <b>사파리</b> 주소창에 붙여 넣으세요.']
+    : chromeIntent
+      ? ['아래 <b>크롬에서 열기</b>를 누르세요.',
+         '크롬이 없으면 오른쪽 위 <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르세요.']
+      : ['아래 <b>다른 브라우저로 열기</b>를 누르세요.',
+         '열리지 않으면 ' + (IA.ios ? '화면의' : '오른쪽 위') + ' <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르세요.'];
+  $('iaSteps').innerHTML = steps.map(s => '<li>' + s + '</li>').join('');
+  const label = copyOnly ? '주소 복사' : chromeIntent ? '크롬에서 열기' : '다른 브라우저로 열기';
+  $('iaGo').textContent = label;
+  $('iaGo2').textContent = label;
+  $('doneGo').textContent = label;
+  $('iaSub').textContent = copyOnly
+    ? '사파리에 붙여 넣거나, 오른쪽 아래 메뉴에서 「다른 브라우저로 열기」를 누르세요.'
+    : '찾기는 그대로 돼요. 카드 그림을 저장하려면 브라우저를 옮겨 주세요.';
+
+  /* 윗머리 띠를 ✕ 로 닫았으면 새로 고쳐도 띠는 다시 띄우지 않는다 */
+  let hidden = false;
+  try { hidden = sessionStorage.getItem('birth_flower.iahide') === '1'; } catch (e) { /* 무시 */ }
+  if (hidden) document.body.classList.remove('inapp');
+  /* 찾기는 앱 안에서도 된다 — 막는 창은 띄우지 않고, 그림 저장은 data: 주소로 돌려 받는다(downloadInApp) */
+}
+/* 창이 떠 있는 동안에는 뒤쪽 입력칸을 아예 만지지 못하게 한다 */
+function lockInApp(on) {
+  document.body.classList.toggle('ia-lock', on);
+  const w = document.querySelector('.wrap');
+  if (on) w.setAttribute('inert', ''); else w.removeAttribute('inert');
+  if (!on) $('iaModal').blur();
+}
+/* 아이폰에서 주소를 복사했으면 창 안에서 바로 알려 준다 — 토스트는 창 위에 잠깐 떴다 사라진다 */
+function iaCopied() {
+  $('iaDesc').innerHTML = '주소를 <b>복사했습니다.</b> 이제 <b>사파리</b>를 열고 주소창에 붙여 넣으세요.';
+  $('iaSteps').innerHTML = '<li>홈 화면에서 <b>사파리</b>를 엽니다.</li>' +
+    '<li>주소창을 길게 눌러 <b>붙여넣기</b> 하세요.</li>' +
+    '<li>또는 이 화면 오른쪽 아래 <b>메뉴</b> → 「다른 브라우저로 열기」.</li>';
+}
+
+/* ════════════════════════════════════════════════════════════
+   광고 (카카오 애드핏) — 자리는 여기 한 곳에서만 만든다
+   · 한 화면 3곳 (애드핏 운영정책: 한 페이지 4개 초과 게재 금지 · 본문 320×100 은 두지 않는다)
+     모바일 ① 맨 위 320×50 ② 저장 완료 카드 300×250 ③ 하단 오버형 320×50
+     PC     ① 맨 위 320×50 ② 옆 칸 맨 위(오늘의 탄생화 위) 320×50 ③ 저장 완료 카드 300×250
+   · ins 는 자리마다 미리 만들어 두고 ba.min.js 는 맨 끝에 한 번만 부른다 —
+     애드핏 로더는 자기가 뜰 때 있는 ins 만 읽어서, 뒤늦게 넣은 ins 는 빈 채로 남는다
+   · 찾기 결과·카드·월별·가족 목록이 화면에 있는 동안, 앱 안 안내 창을 띄운 동안에는 오버형을 내려 둔다
+     (핵심 행동 중 광고 노출 금지 · 단추 옆 오클릭 방지)
+   · 저장 완료 광고는 창으로 덮지 않고 본문에 카드로 펼친다(「콘텐츠를 덮거나 가리는 영역에 광고 배치 금지」)
+   · 앱 안에서 막는 창이 떠 있으면 오버형을 올리지 않는다
+   ※ 단위 ID 는 애드핏에서 크기별로 따로 발급받아 아래 units 에만 적으면 된다.
+     DAN-XXXX… 로 남아 있는 자리는 점선 자리표시자만 그리고 요청은 보내지 않는다.
+     같은 ID 를 한 화면에 함께 뜨는 두 자리에 쓰면 두 번 노출되어 정책 위반이다. */
+const AD = {
+  /* 애드핏 배너 크기는 160×600 · 250×250 · 300×250 · 320×100 · 320×50 · 728×90 뿐인데,
+     이 도구는 그중 휴대폰에서도 들어가는 320×50 · 300×250 만 쓴다 */
+  units: {
+    /* NK2 공통 단위(top·side_pc·done·anchor, 2026-12-17 사용자 지정) — 애드핏에서 단위를 받으면 여기 네 곳만 바꾼다 — DAN-XXXX… 로 남은 자리는 점선 자리표시자만 그린다 */
+    top:     { id: 'DAN-iqriIsImjUgXfTNf', w: 320, h: 50 },   /* 맨 위 · 모바일과 PC 크기가 같아 하나로 겸한다 */
+    side_pc: { id: 'DAN-bw9wMeKLR8jGkCwO', w: 320, h: 50 },   /* PC 옆 칸 맨 위(오늘의 탄생화 위) */
+    done:    { id: 'DAN-q3Y01x2Nm2smtG9V', w: 300, h: 250 },  /* 저장 완료 카드 */
+    anchor:  { id: 'DAN-rleDBrRRmQsRIal5', w: 320, h: 50 }    /* 모바일 하단 오버형 */
+  },
+
+  iframeOk: true,   /* iframe 안에서도 띄운다(다른 도구들과 같게). 끄려면 false */
+  popup: true,      /* 저장 완료 카드 */
+  overlay: true,    /* 하단 오버형 */
+  init() {
+    if (this.started) return;
+    this.started = true;
+    this.off = window.top !== window.self && !this.iframeOk;
+    this.pc = window.matchMedia('(min-width:980px)').matches;
+    if (this.off) { document.body.classList.add('no-ad'); return; }  /* 빈 자리가 남지 않게 접는다 */
+    this.put($('ad-top'), 'top');
+    if (this.pc) this.put($('ad-side'), 'side_pc');
+    /* 숨어 있는 자리(하단 오버형·저장 완료 카드)는 화면에 나온 다음에 부른다 —
+       안 보이는 동안 부르면 보는 사람 없이 노출만 잡히고, 애드핏도 「노출수를 인위적으로 늘리는 수단」을 금지한다 */
+    this.load();
+  },
+  /* 자리에 ins 를 만들어 둔다. 단위 ID 를 아직 안 넣었으면 점선 자리만 그리고 요청은 보내지 않는다.
+     높이는 min-height 로 — 내려온 광고가 적어 놓은 높이보다 길어도 잘리지 않게 */
+  put(box, key, preload) {
+    const u = this.units[key];
+    if (!box || !u || box.dataset.ad) return;
+    if (document.querySelectorAll('ins.kakao_ad_area').length >= 4) return;
+    box.dataset.ad = key;
+    box.style.width = u.w + 'px';
+    if (/XXXX/.test(u.id)) { box.style.height = u.h + 'px'; box.innerHTML = '<div class="ad-ph">광고 ' + u.w + ' × ' + u.h + '</div>'; return; }
+    box.style.minHeight = u.h + 'px';
+    /* 광고가 안 내려오면 빈 칸이 남는다 — 공식 콜백으로 접는다. 단위가 여럿이면 이름이 서로 달라야 한다 */
+    const fail = 'adNone_' + key;
+    window[fail] = () => {
+      box.classList.add('ad-none');
+      if (key === 'anchor') { this.closed = true; this.sync(); }
+      if (key === 'done') { const w = $('doneAd'); if (w) w.classList.add('ad-none'); }
+    };
+    const ins = document.createElement('ins');
+    ins.className = 'kakao_ad_area'; ins.style.display = 'none';
+    ins.setAttribute('data-ad-unit', u.id);
+    ins.setAttribute('data-ad-width', String(u.w));
+    ins.setAttribute('data-ad-height', String(u.h));
+    ins.setAttribute('data-ad-onfail', fail);
+    /* preload 를 켜면 애드핏이 「보이는 자리인가」 검사를 건너뛰고 0.7초마다 도는
+       preload 차례에 그려 넣는다 — 방금 펼친 자리를 바로 채우려고 쓴다 */
+    if (preload) ins.setAttribute('data-ad-preload', 'Y');
+    box.appendChild(ins);
+    this.need = true;
+  },
+  /* 숨어 있던 자리를 화면에 내놓은 뒤에 부른다. 기다리지 않게 render 도 한 번 찔러 준다 */
+  show(box, key) {
+    if (this.off || !this.started || !box || box.dataset.ad) return;
+    this.put(box, key, true);
+    this.load();
+    try {
+      const ins = box.querySelector('ins');
+      if (ins && window.adfit && typeof window.adfit.render === 'function') window.adfit.render(ins);
+    } catch (e) { /* 안 되면 0.7초 뒤 preload 차례가 채운다 */ }
+  },
+  load() {
+    if (!this.need || this.loaded) return;
+    this.loaded = true;
+    const s = document.createElement('script');
+    s.type = 'text/javascript'; s.async = true;
+    s.src = 'https://t1.kakaocdn.net/kas/static/ba.min.js';
+    document.body.appendChild(s);
+  },
+  onScreen(el) {
+    if (!el || el.classList.contains('hide')) return false;
+    const r = el.getBoundingClientRect();
+    return r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+  },
+  /* 하단 오버형 — 아래쪽 안내 글(탄생석 표·음력·자주 묻는 질문)을 읽는 구간에서만 올라온다.
+     찾기 결과·카드·월별·가족·완료 카드 가운데 하나라도 화면에 보이면 내린다. 앱 안 안내 창이 떠 있어도 내린다 */
+  sync() {
+    if (this.off || this.pc || !this.overlay || !this.started) return;
+    const modal = document.body.classList.contains('ia-lock');
+    const ae = document.activeElement;
+    const typing = !!(ae && ae.closest && ae.closest('#main') &&
+      (/^(SELECT|TEXTAREA)$/.test(ae.tagName) || (ae.tagName === 'INPUT' && !/^(checkbox|radio|button|file|range|color)$/.test(ae.type))));
+    const working = WORK_CARDS.some(id => this.onScreen($(id)));
+    const show = !this.closed && !modal && !typing && !working && window.scrollY > 320;
+    const was = document.body.classList.contains('anch');
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    $('anchor').classList.toggle('on', show);
+    document.body.classList.toggle('anch', show);
+    /* 이미 맨 아래였으면 늘어난 여백만큼 다시 내려 마지막 줄이 바에 가리지 않게 */
+    if (show && !was && atBottom) window.scrollTo(0, document.documentElement.scrollHeight);
+    if (show) this.show($('ad-anchor'), 'anchor');
+  },
+  /* 그림을 저장하면 완료 카드를 펼치고 그쪽을 보여 준다 — 창으로 덮지 않는다 */
+  done(msg, steps) {
+    $('doneMsg').textContent = msg;
+    $('doneSteps').innerHTML = (steps || []).map(x => '<li>' + x + '</li>').join('');
+    $('doneCard').classList.remove('hide');
+    if (this.popup && !this.off) this.show($('ad-done'), 'done');
+    clearTimeout(this.goT);
+    this.goT = setTimeout(() => { $('doneCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); this.sync(); }, 250);
+  },
+  hideDone() { $('doneCard').classList.add('hide'); this.sync(); }
+};
+/* 오버형을 내려 두는 카드 — 도구를 쓰는 동안에는 광고를 올리지 않는다 */
+const WORK_CARDS = ['res', 'cardCard', 'monthCard', 'peopleCard', 'doneCard'];
+/* 저장 완료 카드 — 화면 코드(j03)는 DONE 으로 부른다 */
+const DONE = { show: (msg, steps) => AD.done(msg, steps), hide: () => AD.hideDone() };
+
+/* ════════════════════════════════════════════════════════════
+   시작 — 주소의 # 뒤를 보고 화면을 고른다
+     #d=1225                 그 날짜 탄생화
+     #d=1225&to=이름&m=0&t=night   받은 생일 카드(m 은 문구 번호, x 로 시작하면 직접 쓴 문구)
+   ════════════════════════════════════════════════════════════ */
+function goExternal() {
+  const u = externalUrl();
+  if (u) location.href = u; else { copyAddr(true); iaCopied(); }
+}
+function route() {
+  const h = (location.hash || '').replace(/^#/, '');
+  const q = {}; h.split('&').forEach(p => { const k = p.indexOf('='); if (k > 0) q[p.slice(0, k)] = p.slice(k + 1); });
+  const m = /^(\d\d)(\d\d)$/.exec(q.d || '');
+  if (m && +m[1] >= 1 && +m[1] <= 12 && +m[2] >= 1 && +m[2] <= MDAYS[+m[1] - 1]) {
+    const i = di(+m[1], +m[2]);
+    setPick(i); show(i, true); openMonth(+m[1]);
+    if (q.to !== undefined || q.m !== undefined) {
+      try { $('cTo').value = decodeURIComponent(q.to || '').slice(0, 12); } catch (e) { $('cTo').value = ''; }
+      if (THEMES[q.t]) { S.theme = q.t; markSeg('#themeSeg', S.theme); }
+      if (/^x/.test(q.m || '')) { S.msg = 4; try { $('cMsg').value = decodeURIComponent(q.m.slice(1)).slice(0, 80); } catch (e) { /* 무시 */ } }
+      else if (/^[0-3]$/.test(q.m || '')) { S.msg = +q.m; }
+      markSeg('#msgSeg', String(S.msg));
+      drawCard();
+      setTimeout(() => $('cardCard').scrollIntoView({ block: 'start' }), 80);
+    } else setTimeout(() => $('findCard').scrollIntoView({ block: 'start' }), 80);
+    return;
+  }
+  const i = today();
+  setPick(i); show(i); openMonth(md(i)[0]);
+}
+function init() {
+  initInApp();
+  const th = store('theme'); if (THEMES[th]) S.theme = th;
+  initFind(); initCard(); initMonth(); initPeople(); initSide();
+  $('stoneTable').innerHTML = STONES.map((s, k) => '<tr><td>' + (k + 1) + '월</td><td><b>' + esc(s.n) + '</b> <small class="muted">' + esc(s.e) + '</small></td><td>' + esc(s.col) + '</td><td>' + esc(s.m) + '</td><td>' + (esc(s.alt) || '—') + '</td></tr>').join('');
+  route();
+  window.addEventListener('hashchange', route);
+
+  $('iaGo').addEventListener('click', goExternal);
+  $('iaGo2').addEventListener('click', goExternal);
+  $('doneGo').addEventListener('click', goExternal);
+  $('doneX').addEventListener('click', () => DONE.hide());
+  $('iaStay').addEventListener('click', () => lockInApp(false));
+  $('iaX').addEventListener('click', () => { document.body.classList.remove('inapp'); try { sessionStorage.setItem('birth_flower.iahide', '1'); } catch (e) { /* 무시 */ } });
+
+  const adSync = () => AD.sync();
+  window.addEventListener('scroll', adSync, { passive: true });
+  window.addEventListener('resize', adSync);
+  document.addEventListener('focusin', adSync);
+  document.addEventListener('focusout', () => setTimeout(adSync, 60));
+  $('anchorX').addEventListener('click', () => { AD.closed = true; AD.sync(); });
+  if (IA.on) $('doneInapp').classList.remove('hide');
+  AD.init();
+}
+window.addEventListener('error', e => { (window.__errs = window.__errs || []).push(String(e.message)); });
+init();
+</script>
+</body>
+</html>
