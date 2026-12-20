@@ -1403,6 +1403,7 @@ function initCard() {
     if (to) q.push('to=' + encodeURIComponent(to));
     q.push('m=' + (S.msg === 4 ? 'x' + encodeURIComponent(msgText().slice(0, 80)) : S.msg));
     q.push('t=' + S.theme);
+    if (S.ratio === 's') q.push('r=s');
     copyText(baseUrl() + '#' + q.join('&'), '카드 링크를 복사했어요. 받은 사람이 열면 같은 카드가 보여요.');
   });
   markSeg('#msgSeg', '0'); markSeg('#themeSeg', S.theme); markSeg('#ratioSeg', S.ratio);
@@ -1842,7 +1843,7 @@ const DONE = { show: (msg, steps) => AD.done(msg, steps), hide: () => AD.hideDon
 /* ════════════════════════════════════════════════════════════
    시작 — 주소의 # 뒤를 보고 화면을 고른다
      #d=1225                 그 날짜 탄생화
-     #d=1225&to=이름&m=0&t=night   받은 생일 카드(m 은 문구 번호, x 로 시작하면 직접 쓴 문구)
+     #d=1225&to=이름&m=0&t=night&r=s   받은 생일 카드(m 은 문구 번호, x 로 시작하면 직접 쓴 문구, r=s 는 정사각)
    ════════════════════════════════════════════════════════════ */
 function goExternal() {
   const u = externalUrl();
@@ -1858,6 +1859,7 @@ function route() {
     if (q.to !== undefined || q.m !== undefined) {
       try { $('cTo').value = decodeURIComponent(q.to || '').slice(0, 12); } catch (e) { $('cTo').value = ''; }
       if (THEMES[q.t]) { S.theme = q.t; markSeg('#themeSeg', S.theme); }
+      S.ratio = q.r === 's' ? 's' : 'p'; markSeg('#ratioSeg', S.ratio);
       if (/^x/.test(q.m || '')) { S.msg = 4; try { $('cMsg').value = decodeURIComponent(q.m.slice(1)).slice(0, 80); } catch (e) { /* 무시 */ } }
       else if (/^[0-3]$/.test(q.m || '')) { S.msg = +q.m; }
       markSeg('#msgSeg', String(S.msg));
